@@ -44870,6 +44870,17 @@
       queries:
         - http.html:"/wp-content/plugins/uncanny-automator/"
 
+- name: sensu_go
+  vendor: sensu
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-749942143" || body="sensu"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-749942143
+
 - name: element
   vendor: matrix
   type: product
