@@ -6485,6 +6485,9 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/download-monitor/"
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/download-monitor/
 
 - name: e-business_suite
   vendor: oracle
@@ -12867,6 +12870,10 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:aioseo:all_in_one_seo"
+        - http.html:"/wp-content/plugins/all-in-one-seo-pack/"
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/all-in-one-seo-pack/"
 
 - name: airdroid
   vendor: airdroid
@@ -19599,9 +19606,11 @@
       queries:
         - cpe:"cpe:2.3:o:linux:linux_kernel"
         - http.html:"aspera faspex"
+        - port:2049
     - platform: fofa
       queries:
         - body="aspera faspex"
+        - port="2049"
 
 - name: windows
   vendor: microsoft
@@ -23056,9 +23065,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"nuxeo platform"
         - http.title:"nuxeo platform"
     - platform: fofa
       queries:
+        - body="nuxeo platform"
+        - body="nuxeo platform" || title="nuxeo platform"
         - title="nuxeo platform"
     - platform: google
       queries:
@@ -24625,9 +24637,11 @@
       queries:
         - http.html:"craftercms"
         - http.title:"craftercms"
+        - 'x-powered-by: crafter cms'
     - platform: fofa
       queries:
         - body="craftercms"
+        - 'header="x-powered-by: crafter cms"'
         - title="craftercms"
     - platform: google
       queries:
@@ -35525,9 +35539,11 @@
         - http.favicon.hash:"539724359"
         - http.html:"litellm"
         - http.title:"litellm api - swagger ui"
+        - http.title:"litellm api"
     - platform: google
       queries:
         - intitle:"litellm api - swagger ui"
+        - intitle:"litellm api"
 
 - name: drag-and-drop-multiple-file-upload-contact-form-7
   vendor: codedropz
@@ -40197,9 +40213,11 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"duplicati web ui relies on javascript"
         - http.title:"duplicati login"
     - platform: fofa
       queries:
+        - body="duplicati web ui relies on javascript"
         - title="duplicati login"
     - platform: google
       queries:
@@ -44877,9 +44895,172 @@
     - platform: fofa
       queries:
         - icon_hash="-749942143" || body="sensu"
+        - icon_hash=-749942143
     - platform: shodan
       queries:
         - http.favicon.hash:-749942143
+
+- name: ghostfolio
+  vendor: ghostfolio
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="<gf-root"
+    - platform: shodan
+      queries:
+        - http.html:"<gf-root"
+
+- name: snappymail
+  vendor: snappymail
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="snappymail/v/"
+    - platform: shodan
+      queries:
+        - http.html:"snappymail/v/"
+
+- name: spam_protection\,_anti-spam\,_firewall
+  vendor: cleantalk
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/cleantalk-spam-protect/"
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/cleantalk-spam-protect/
+
+- name: postie
+  vendor: postie
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wp-content/plugins/postie"
+
+- name: kroki
+  vendor: yuzutech
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="kroki!"
+    - platform: shodan
+      queries:
+        - http.title:"kroki!"
+
+- name: btcpayserver
+  vendor: btcpayserver
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="btcpay server"
+    - platform: shodan
+      queries:
+        - http.title:"btcpay server"
+
+- name: flow-flow-social-streams
+  vendor: looks-awesome
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="flow-flow-social-streams"
+    - platform: shodan
+      queries:
+        - http.html:"flow-flow-social-streams"
+
+- name: daptin
+  vendor: daptin
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="daptin"
+    - platform: shodan
+      queries:
+        - http.title:"daptin"
+
+- name: phoenix
+  vendor: arize-ai
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="arize phoenix"
+    - platform: shodan
+      queries:
+        - http.html:"arize phoenix"
+
+- name: wp-rocket
+  vendor: wp-media
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="rocket_beacon_data"
+    - platform: shodan
+      queries:
+        - http.component:"wordpress"
+
+- name: ray
+  vendor: anyscale
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="ray dashboard"
+    - platform: shodan
+      queries:
+        - http.title:"ray dashboard"
+
+- name: cszcms
+  vendor: cskaza
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="csz cms"
+    - platform: shodan
+      queries:
+        - http.html:"csz cms"
+
+- name: omgf
+  vendor: daan
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/host-webfonts-local/"
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/host-webfonts-local/
+
+- name: keyrock
+  vendor: fiware
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="idm keyrock"
+    - platform: shodan
+      queries:
+        - http.html:"idm keyrock"
+
+- name: greptimedb
+  vendor: greptime
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="greptimedb" || header="greptimedb_v1"
+    - platform: shodan
+      queries:
+        - http.title:"greptimedb"
 
 - name: element
   vendor: matrix
