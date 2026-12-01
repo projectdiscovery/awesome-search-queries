@@ -44932,6 +44932,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/cleantalk-spam-protect/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/cleantalk-spam-protect/"
 
 - name: postie
   vendor: postie
@@ -44940,6 +44943,9 @@
     - platform: fofa
       queries:
         - body="wp-content/plugins/postie"
+    - platform: shodan
+      queries:
+        - http.html:"wp-content/plugins/postie"
 
 - name: kroki
   vendor: yuzutech
@@ -44948,9 +44954,15 @@
     - platform: fofa
       queries:
         - title="kroki!"
+        - title="kroki"
     - platform: shodan
       queries:
         - http.title:"kroki!"
+        - http.title:"kroki"
+    - platform: google
+      queries:
+        - intitle:"kroki!"
+        - intitle:"kroki"
 
 - name: btcpayserver
   vendor: btcpayserver
@@ -44962,6 +44974,9 @@
     - platform: shodan
       queries:
         - http.title:"btcpay server"
+    - platform: google
+      queries:
+        - intitle:"btcpay server"
 
 - name: flow-flow-social-streams
   vendor: looks-awesome
@@ -44984,6 +44999,9 @@
     - platform: shodan
       queries:
         - http.title:"daptin"
+    - platform: google
+      queries:
+        - intitle:"daptin"
 
 - name: phoenix
   vendor: arize-ai
@@ -45006,6 +45024,7 @@
     - platform: shodan
       queries:
         - http.component:"wordpress"
+        - http.html:"rocket_beacon_data"
 
 - name: ray
   vendor: anyscale
@@ -45017,6 +45036,9 @@
     - platform: shodan
       queries:
         - http.title:"ray dashboard"
+    - platform: google
+      queries:
+        - intitle:"ray dashboard"
 
 - name: cszcms
   vendor: cskaza
@@ -45039,6 +45061,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/host-webfonts-local/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/host-webfonts-local/"
 
 - name: keyrock
   vendor: fiware
@@ -45057,10 +45082,49 @@
   engines:
     - platform: fofa
       queries:
+        - title="greptimedb"
         - title="greptimedb" || header="greptimedb_v1"
     - platform: shodan
       queries:
         - http.title:"greptimedb"
+    - platform: google
+      queries:
+        - intitle:"greptimedb"
+
+- name: wegia
+  vendor: wegia
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="wegia"
+    - platform: shodan
+      queries:
+        - http.title:"wegia"
+
+- name: horizon
+  vendor: vmware
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="vmware horizon"
+        - title="vmware horizon"
+    - platform: shodan
+      queries:
+        - http.html:"vmware horizon"
+        - http.title:"vmware horizon"
+
+- name: mappress
+  vendor: mappress
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wp-content/plugins/mappress-google-maps-for-wordpress"
+    - platform: shodan
+      queries:
+        - http.html:"mappress-google-maps-for-wordpress"
 
 - name: element
   vendor: matrix
