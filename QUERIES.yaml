@@ -23792,9 +23792,14 @@
     - platform: shodan
       queries:
         - http.favicon.hash:-1292923998,-1166125415
+        - http.title:"citrix gateway"
     - platform: fofa
       queries:
         - icon_hash=-1292923998,-1166125415
+        - title="citrix gateway"
+    - platform: google
+      queries:
+        - intitle:"citrix gateway"
 
 - name: kubernetes_engine
   vendor: mirantis
@@ -45114,6 +45119,9 @@
       queries:
         - http.html:"vmware horizon"
         - http.title:"vmware horizon"
+    - platform: google
+      queries:
+        - intitle:"vmware horizon"
 
 - name: mappress
   vendor: mappress
@@ -45121,10 +45129,23 @@
   engines:
     - platform: fofa
       queries:
+        - body="mappress-google-maps-for-wordpress"
         - body="wp-content/plugins/mappress-google-maps-for-wordpress"
     - platform: shodan
       queries:
         - http.html:"mappress-google-maps-for-wordpress"
+        - http.html:"wp-content/plugins/mappress-google-maps-for-wordpress"
+
+- name: laravel-crm
+  vendor: krayin
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="krayin"
+    - platform: shodan
+      queries:
+        - http.title:"krayin"
 
 - name: element
   vendor: matrix
