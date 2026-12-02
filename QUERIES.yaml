@@ -214,11 +214,13 @@
       queries:
         - cpe:"cpe:2.3:a:wordpress:wordpress"
         - http.component:"wordpress"
+        - http.html:"/wp-content/"
         - http.html:"/wp-includes/functions.php"
         - http.html:"wp-json" http.html:"wordpress"
     - platform: fofa
       queries:
         - app="wordpress"
+        - body="/wp-content/"
         - body="/wp-includes/functions.php"
         - body="oembed" && body="wp-"
         - body="wp-content" && body="wp-json"
@@ -13949,6 +13951,10 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:mediawiki:mediawiki"
+        - http.html:"localsettings.php not found"
+    - platform: fofa
+      queries:
+        - body="localsettings.php not found"
 
 - name: '365'
   vendor: microsoft
@@ -29494,13 +29500,17 @@
       queries:
         - http.html:"cyberpanel"
         - http.html:"login to your cyberpanel account"
+        - http.title:"cyberpanel" port:8090
         - http.title:"login - cyberpanel"
     - platform: fofa
       queries:
         - body="login to your cyberpanel account"
+        - title="cyberpanel" && port="8090"
+        - title="cyberpanel" port:8090
         - title="login - cyberpanel"
     - platform: google
       queries:
+        - intitle:"cyberpanel" port:8090
         - intitle:"login - cyberpanel"
 
 - name: oqtane
@@ -45146,6 +45156,152 @@
     - platform: shodan
       queries:
         - http.title:"krayin"
+    - platform: google
+      queries:
+        - intitle:"krayin"
+
+- name: smg_gateway_management_software
+  vendor: synway
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="gateway management"
+    - platform: shodan
+      queries:
+        - http.title:"gateway management"
+
+- name: fastx
+  vendor: starnet
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="fastx"
+    - platform: shodan
+      queries:
+        - http.title:"fastx"
+    - platform: google
+      queries:
+        - intitle:"fastx"
+
+- name: fluentd
+  vendor: fluentd
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - port="24220" && body="plugin_category"
+    - platform: shodan
+      queries:
+        - port:24220 http.html:"plugin_category"
+
+- name: maccms
+  vendor: maccms
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="maccms"
+    - platform: shodan
+      queries:
+        - http.html:"maccms"
+
+- name: miniorange-2-factor-authentication
+  vendor: miniorange
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="miniorange-2-factor-authentication"
+    - platform: shodan
+      queries:
+        - http.component:"wordpress"
+
+- name: unifi
+  vendor: ubiquiti
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="unifi os"
+    - platform: shodan
+      queries:
+        - http.html:"unifi os"
+
+- name: calibre-web
+  vendor: calibre-web_project
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="calibre-web"
+    - platform: shodan
+      queries:
+        - http.title:"calibre-web"
+
+- name: one-api
+  vendor: songquanpeng
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="one api"
+    - platform: shodan
+      queries:
+        - http.title:"one api"
+
+- name: tdengine
+  vendor: tdengine
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="no auth info input" || title="tdengine"
+    - platform: shodan
+      queries:
+        - http.html:"no auth info input"
+
+- name: go2rtc
+  vendor: alexxit
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="go2rtc"
+    - platform: shodan
+      queries:
+        - http.title:"go2rtc"
+
+- name: schema_registry
+  vendor: confluent
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="application/vnd.schemaregistry.v1+json"
+    - platform: shodan
+      queries:
+        - application/vnd.schemaregistry.v1+json
+
+- name: typecho
+  vendor: typecho
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="typecho 安装程序"
+    - platform: shodan
+      queries:
+        - http.title:"typecho 安装程序"
+
+- name: shaarli
+  vendor: shaarli_project
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="shaarli" && icon_hash="-1588935085"
 
 - name: element
   vendor: matrix
@@ -45154,3 +45310,11 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: shopfast
+  vendor: shopfast
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"shopfast"
