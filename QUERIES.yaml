@@ -1923,6 +1923,7 @@
     - platform: shodan
       queries:
         - http.title:"traefik"
+        - ssl:"traefik default cert"
     - platform: fofa
       queries:
         - app="traefik"
@@ -2595,6 +2596,7 @@
         - http.title:"zabbix-server"
     - platform: fofa
       queries:
+        - app="zabbix-监控系统"
         - app="zabbix-监控系统" && body="saml"
         - icon_hash="892542951"
         - title="zabbix-server"
@@ -45420,6 +45422,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/lifterlms/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/lifterlms/"
 
 - name: elementskit
   vendor: wpmet
@@ -45431,6 +45436,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/elementskit-lite/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/elementskit-lite/"
 
 - name: wpguppy
   vendor: amentotech
@@ -45453,6 +45461,9 @@
     - platform: shodan
       queries:
         - http.title:"actual"
+    - platform: google
+      queries:
+        - intitle:"actual"
 
 - name: wcfm-membership
   vendor: wclovers
@@ -45461,6 +45472,9 @@
     - platform: fofa
       queries:
         - body="wc-multivendor-membership"
+    - platform: shodan
+      queries:
+        - http.html:"wc-multivendor-membership"
 
 - name: email_posts_to_subscribers
   vendor: gopiplus
@@ -45472,6 +45486,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/email-posts-to-subscribers/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/email-posts-to-subscribers/"
 
 - name: mattermost_server
   vendor: mattermost
@@ -45483,6 +45500,66 @@
     - platform: shodan
       queries:
         - http.title:"mattermost"
+    - platform: google
+      queries:
+        - intitle:"mattermost"
+
+- name: pronamic-pay
+  vendor: pronamic
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/pronamic"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/pronamic"
+
+- name: dolibarr-erp-crm
+  vendor: dolibarr
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="1407809463"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:1407809463
+
+- name: rucio
+  vendor: rucio
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="rucio"
+    - platform: shodan
+      queries:
+        - http.title:"rucio"
+
+- name: dagu
+  vendor: dagu
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-423444574"
+        - icon_hash="1995100989"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-423444574
+        - http.favicon.hash:1995100989
+
+- name: wings
+  vendor: pterodactyl
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-456405319"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-456405319
 
 - name: element
   vendor: matrix
@@ -45491,3 +45568,11 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: k3s
+  vendor: k3s
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - ssl:"k3s-server-ca"
