@@ -45585,9 +45585,14 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/brizy"
+        - body=/wp-content/plugins/brizy/
     - platform: publicwww
       queries:
         - /wp-content/plugins/brizy/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/brizy"
+        - http.html:/wp-content/plugins/brizy/
 
 - name: booster_for_woocommerce
   vendor: pluggabl
@@ -45596,9 +45601,14 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/woocommerce-jetpack"
+        - body=/wp-content/plugins/woocommerce-jetpack/
     - platform: publicwww
       queries:
         - /wp-content/plugins/woocommerce-jetpack/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/woocommerce-jetpack"
+        - http.html:/wp-content/plugins/woocommerce-jetpack/
 
 - name: modern_events_calendar_lite
   vendor: webnus
@@ -45618,9 +45628,14 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/acf-frontend-form-element"
+        - body=/wp-content/plugins/acf-frontend-form-element/
     - platform: publicwww
       queries:
         - /wp-content/plugins/acf-frontend-form-element/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/acf-frontend-form-element"
+        - http.html:/wp-content/plugins/acf-frontend-form-element/
 
 - name: drag_and_drop_multiple_file_upload_-_contact_form_7
   vendor: codedropz
@@ -45629,9 +45644,14 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7"
+        - body=/wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7/
     - platform: publicwww
       queries:
         - /wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7"
+        - http.html:/wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7/
 
 - name: piotnetforms
   vendor: piotnet
@@ -45640,9 +45660,14 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/piotnetforms"
+        - body=/wp-content/plugins/piotnetforms/
     - platform: publicwww
       queries:
         - /wp-content/plugins/piotnetforms/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/piotnetforms"
+        - http.html:/wp-content/plugins/piotnetforms/
 
 - name: manticoresearch
   vendor: manticoresoftware
