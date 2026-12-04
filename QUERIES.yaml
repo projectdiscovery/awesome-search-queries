@@ -23986,9 +23986,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"window.koel"
         - http.title:"koel"
     - platform: fofa
       queries:
+        - body="window.koel"
+        - body="window.koel" || title="koel"
         - title="koel"
     - platform: google
       queries:
@@ -45676,6 +45679,63 @@
     - platform: fofa
       queries:
         - header="(columnar" || header="(buddy"
+
+- name: idurar
+  vendor: idurarapp
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="idurar"
+    - platform: shodan
+      queries:
+        - http.html:"idurar"
+
+- name: voila
+  vendor: voila-dashboards
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="voila/templates/"
+
+- name: wp-directory-kit
+  vendor: wpdirectorykit
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wpdirectorykit"
+    - platform: shodan
+      queries:
+        - http.html:"wpdirectorykit"
+
+- name: jira_software_data_center
+  vendor: atlassian
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - product="jira"
+    - platform: shodan
+      queries:
+        - http.component:"atlassian jira"
+
+- name: devpi-server
+  vendor: devpi
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="x-devpi-server-version"
+
+- name: mitmproxy
+  vendor: mitmproxy
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="mitmproxy" && body="contentviews"
 
 - name: element
   vendor: matrix
