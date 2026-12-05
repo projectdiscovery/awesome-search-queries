@@ -45686,6 +45686,7 @@
   engines:
     - platform: fofa
       queries:
+        - body="idurar"
         - title="idurar"
     - platform: shodan
       queries:
@@ -45698,6 +45699,9 @@
     - platform: fofa
       queries:
         - body="voila/templates/"
+    - platform: shodan
+      queries:
+        - http.html:"voila/templates/"
 
 - name: wp-directory-kit
   vendor: wpdirectorykit
