@@ -3846,6 +3846,7 @@
       queries:
         - cpe:"cpe:2.3:a:f5:nginx"
         - http.title:"nginx ui"
+        - 'server: nginx'
     - platform: fofa
       queries:
         - title="nginx ui"
@@ -4681,9 +4682,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"bookstack"
         - http.title:"bookstack"
     - platform: fofa
       queries:
+        - body="bookstack"
+        - body="bookstack" || title="bookstack"
         - title="bookstack"
     - platform: google
       queries:
@@ -22270,14 +22274,17 @@
       queries:
         - '"vmware" port:389'
         - http.title:"vmware vcenter"
+        - http.title:"vsphere web client"
         - vmware vcenter server
     - platform: fofa
       queries:
         - app="vmware-vcenter"
         - title="vmware vcenter"
+        - title="vsphere web client"
     - platform: google
       queries:
         - intitle:"vmware vcenter"
+        - intitle:"vsphere web client"
 
 - name: log4j
   vendor: apache
@@ -29398,6 +29405,13 @@
     - platform: shodan
       queries:
         - http.html:"content="navidrome""
+        - http.title:"navidrome"
+    - platform: fofa
+      queries:
+        - title="navidrome"
+    - platform: google
+      queries:
+        - intitle:"navidrome"
 
 - name: DGN2200
   vendor: Netgear
@@ -41820,9 +41834,14 @@
     - platform: shodan
       queries:
         - http.html:"crafty controller"
+        - http.title:"crafty controller"
     - platform: fofa
       queries:
         - body="crafty controller"
+        - title="crafty controller"
+    - platform: google
+      queries:
+        - intitle:"crafty controller"
 
 - name: homegenie
   vendor: genielabs
@@ -44536,12 +44555,15 @@
   engines:
     - platform: shodan
       queries:
+        - http.favicon.hash:"1690355665"
         - http.html:"/roller-services/"
         - http.html:"apache roller weblogger"
+        - icon_hash="1690355665"
     - platform: fofa
       queries:
         - body="/roller-services/"
         - body="apache roller weblogger"
+        - icon_hash="1690355665"
 
 - name: king-addons-for-elementor
   vendor: kingaddons
@@ -45740,6 +45762,71 @@
     - platform: fofa
       queries:
         - body="mitmproxy" && body="contentviews"
+
+- name: astrbot
+  vendor: astrbot
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="astrbot"
+    - platform: shodan
+      queries:
+        - http.title:"astrbot"
+
+- name: language_server_protocol_integration
+  vendor: jupyter
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="jupyterlab"
+    - platform: shodan
+      queries:
+        - http.title:"jupyterlab"
+
+- name: netscaler_adc
+  vendor: citrix
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="citrix gateway"
+        - title="netscaler gateway"
+    - platform: shodan
+      queries:
+        - http.title:"citrix gateway"
+        - http.title:"netscaler gateway"
+
+- name: mymangadb
+  vendor: fabianrolfmatthiasnoll
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="mymangadb"
+
+- name: trueconf_server
+  vendor: trueconf
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="trueconf server"
+    - platform: shodan
+      queries:
+        - http.title:"trueconf server"
+
+- name: wedevs-project-manager
+  vendor: wedevs
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/wedevs-project-manager/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/wedevs-project-manager/"
 
 - name: element
   vendor: matrix
