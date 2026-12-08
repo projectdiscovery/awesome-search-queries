@@ -12251,6 +12251,7 @@
         - 220 proftpd
         - cpe:"cpe:2.3:a:proftpd:proftpd"
         - product:"proftpd"
+        - ssh product:"proftpd mod_sftp"
 
 - name: cassandra
   vendor: apache
@@ -13807,6 +13808,7 @@
         - cpe:"cpe:2.3:a:ipswitch:ws_ftp"
         - http.title:"index of" ws_ftp.ini
         - http.title:"index of" ws_ftp.log
+        - ssh product:"ws_ftp sshd"
     - platform: google
       queries:
         - intitle:"index of" ws_ftp.ini
@@ -14481,6 +14483,7 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:postgresql:postgresql"
+        - product:"postgresql"
 
 - name: sitefinity
   vendor: progress
@@ -45869,6 +45872,7 @@
         - http.title:"welcome to readeck!"
     - platform: google
       queries:
+        - intitle:"readeck"
         - intitle:"welcome to readeck!"
 
 - name: nicegui
@@ -45877,6 +45881,7 @@
   engines:
     - platform: fofa
       queries:
+        - body="/_nicegui/"
         - body="/_nicegui/" && body="leaflet"
     - platform: shodan
       queries:
@@ -45897,6 +45902,9 @@
     - platform: shodan
       queries:
         - http.html:"openidm"
+    - platform: fofa
+      queries:
+        - body="openidm"
 
 - name: thehive
   vendor: strangebee
@@ -45908,8 +45916,11 @@
         - title="thehive"
     - platform: shodan
       queries:
-        - http.favicon.hash:-1522447915
+        - http.favicon.hash:"-1522447915"
         - http.title:"thehive"
+    - platform: google
+      queries:
+        - intitle:"thehive"
 
 - name: scrapyd
   vendor: scrapy
@@ -45921,6 +45932,9 @@
     - platform: shodan
       queries:
         - http.title:"scrapyd"
+    - platform: google
+      queries:
+        - intitle:"scrapyd"
 
 - name: distributed
   vendor: dask
@@ -45940,6 +45954,53 @@
     - platform: shodan
       queries:
         - http.title:"ttyd - terminal"
+    - platform: google
+      queries:
+        - intitle:"ttyd - terminal"
+
+- name: academy
+  vendor: academylms
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/academy/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/academy/"
+
+- name: estatik
+  vendor: estatik
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/estatik"
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/estatik
+
+- name: the-events-calendar
+  vendor: theeventscalendar
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/the-events-calendar/"
+    - platform: shodan
+      queries:
+        - http.html:"the-events-calendar"
+
+- name: csp
+  vendor: cryptopro
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="content-security-policy-report-only"
+    - platform: shodan
+      queries:
+        - http.securitytxt:"content-security-policy-report-only"
 
 - name: element
   vendor: matrix
@@ -45948,3 +46009,51 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: cerberus_ftp_server
+  vendor: cerberus
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - ssh product:"cerberus ftp server sshd"
+
+- name: coreftp
+  vendor: coreftp
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - ssh product:"coreftp sshd"
+
+- name: libssh
+  vendor: libssh
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - ssh product:"libssh"
+
+- name: mikrotik
+  vendor: tomtretbar
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - product:"mikrotik routeros sshd"
+
+- name: paramiko
+  vendor: paramiko
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - ssh product:"paramiko python sshd"
+
+- name: mysql_eventum
+  vendor: mysql
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - port:3306
