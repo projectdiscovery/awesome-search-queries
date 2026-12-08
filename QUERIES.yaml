@@ -680,9 +680,15 @@
     - platform: shodan
       queries:
         - http.html:"nzbget"
+        - http.title:"nzbget"
     - platform: fofa
       queries:
         - body="nzbget"
+        - title="nzbget"
+        - title="nzbget" || body="nzbget"
+    - platform: google
+      queries:
+        - intitle:"nzbget"
 
 - name: jmeter
   vendor: apache
@@ -9004,10 +9010,13 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:spip:spip"
+        - http.component:"spip"
+        - http.html:"spip.php"
         - http.html:"spip.php?page=backend"
     - platform: fofa
       queries:
         - app="spip"
+        - body="spip.php"
         - body="spip.php?page=backend"
 
 - name: moostore
@@ -43627,10 +43636,12 @@
   engines:
     - platform: fofa
       queries:
+        - body="postiz"
         - title="postiz register"
     - platform: shodan
       queries:
         - http.html:"postiz register"
+        - http.html:"postiz"
 
 - name: ht-contactform
   vendor: hasthemes
@@ -45773,6 +45784,9 @@
     - platform: shodan
       queries:
         - http.title:"astrbot"
+    - platform: google
+      queries:
+        - intitle:"astrbot"
 
 - name: language_server_protocol_integration
   vendor: jupyter
@@ -45784,6 +45798,9 @@
     - platform: shodan
       queries:
         - http.title:"jupyterlab"
+    - platform: google
+      queries:
+        - intitle:"jupyterlab"
 
 - name: netscaler_adc
   vendor: citrix
@@ -45797,6 +45814,10 @@
       queries:
         - http.title:"citrix gateway"
         - http.title:"netscaler gateway"
+    - platform: google
+      queries:
+        - intitle:"citrix gateway"
+        - intitle:"netscaler gateway"
 
 - name: mymangadb
   vendor: fabianrolfmatthiasnoll
@@ -45805,6 +45826,9 @@
     - platform: fofa
       queries:
         - body="mymangadb"
+    - platform: shodan
+      queries:
+        - http.html:"mymangadb"
 
 - name: trueconf_server
   vendor: trueconf
@@ -45816,6 +45840,9 @@
     - platform: shodan
       queries:
         - http.title:"trueconf server"
+    - platform: google
+      queries:
+        - intitle:"trueconf server"
 
 - name: wedevs-project-manager
   vendor: wedevs
@@ -45827,6 +45854,92 @@
     - platform: shodan
       queries:
         - http.html:"/wp-content/plugins/wedevs-project-manager/"
+
+- name: readeck
+  vendor: readeck
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="readeck"
+        - title="welcome to readeck!"
+    - platform: shodan
+      queries:
+        - http.title:"readeck"
+        - http.title:"welcome to readeck!"
+    - platform: google
+      queries:
+        - intitle:"welcome to readeck!"
+
+- name: nicegui
+  vendor: zauberzeug
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/_nicegui/" && body="leaflet"
+    - platform: shodan
+      queries:
+        - http.html:"/_nicegui/"
+
+- name: wp-staging
+  vendor: developer
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wpstg-submit" && body="wpstg-pass"
+
+- name: pingidm
+  vendor: pingidentity
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"openidm"
+
+- name: thehive
+  vendor: strangebee
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-1522447915"
+        - title="thehive"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-1522447915
+        - http.title:"thehive"
+
+- name: scrapyd
+  vendor: scrapy
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="scrapyd"
+    - platform: shodan
+      queries:
+        - http.title:"scrapyd"
+
+- name: distributed
+  vendor: dask
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="dask diagnostic ui"
+
+- name: ttyd
+  vendor: tsl0922
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="ttyd - terminal"
+    - platform: shodan
+      queries:
+        - http.title:"ttyd - terminal"
 
 - name: element
   vendor: matrix
