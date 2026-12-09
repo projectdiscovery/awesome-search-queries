@@ -616,6 +616,7 @@
       queries:
         - http.html:"serv-u"
         - product:"rhinosoft serv-u httpd"
+        - ssh-2.0-serv-u
     - platform: fofa
       queries:
         - body="serv-u"
@@ -45979,6 +45980,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/estatik
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/estatik"
 
 - name: the-events-calendar
   vendor: theeventscalendar
@@ -45987,8 +45991,10 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/the-events-calendar/"
+        - body="the-events-calendar"
     - platform: shodan
       queries:
+        - http.html:"/wp-content/plugins/the-events-calendar/"
         - http.html:"the-events-calendar"
 
 - name: csp
@@ -46001,14 +46007,6 @@
     - platform: shodan
       queries:
         - http.securitytxt:"content-security-policy-report-only"
-
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
-      queries:
-        - http.html:"manifest.json"
 
 - name: cerberus_ftp_server
   vendor: cerberus
@@ -46057,3 +46055,22 @@
     - platform: shodan
       queries:
         - port:3306
+
+- name: twisted
+  vendor: twisted
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="twisted" && "python"
+    - platform: shodan
+      queries:
+        - http.html:'twisted' html:"python"
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
