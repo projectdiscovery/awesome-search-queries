@@ -30,12 +30,14 @@
       queries:
         - http.html:"redis.conf"
         - http.html:"redis.exceptions.connectionerror"
+        - product:"redis"
         - redis
         - redis_version
     - platform: fofa
       queries:
         - body="redis.conf"
         - body="redis.exceptions.connectionerror"
+        - protocol="redis"
 
 - name: siemens
   vendor: conpot
@@ -7544,6 +7546,7 @@
       queries:
         - 'server: ms .net remoting'
         - server:"ms .net remoting"
+        - 'x-powered-by: asp.net'
 
 - name: apollo vx20
   vendor: wyrestorm
@@ -46067,6 +46070,72 @@
       queries:
         - http.html:'twisted' html:"python"
 
+- name: basel-post-types
+  vendor: xtemos
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wp-content/themes/basel"
+    - platform: shodan
+      queries:
+        - http.html:"wp-content/themes/basel"
+
+- name: mopidy
+  vendor: mopidy
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="mopidy"
+    - platform: shodan
+      queries:
+        - http.html:"mopidy"
+
+- name: thingsboard
+  vendor: thingsboard
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="thingsboard" || body="thingsboard"
+    - platform: shodan
+      queries:
+        - http.title:"thingsboard"
+
+- name: gerapy
+  vendor: gerapy
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="gerapy"
+    - platform: shodan
+      queries:
+        - http.title:"gerapy"
+
+- name: opencloud
+  vendor: opencloud-eu
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="opencloud"
+    - platform: shodan
+      queries:
+        - http.title:"opencloud"
+
+- name: django-silk
+  vendor: jazzband
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="silky - summary"
+    - platform: shodan
+      queries:
+        - http.title:"silky - summary"
+
 - name: element
   vendor: matrix
   type: product
@@ -46074,3 +46143,22 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: kedro-viz
+  vendor: kedro-org
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="kedro-viz"
+    - platform: shodan
+      queries:
+        - http.title:"kedro-viz"
+
+- name: ssh
+  vendor: ssh
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - product:"openssh"
