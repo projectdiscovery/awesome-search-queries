@@ -25952,9 +25952,11 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"statistics report for haproxy"
         - http.title:"haproxy exporter"
     - platform: fofa
       queries:
+        - body="statistics report for haproxy"
         - title="haproxy exporter"
     - platform: google
       queries:
