@@ -29340,12 +29340,15 @@
   engines:
     - platform: fofa
       queries:
+        - body="dify-sandbox" && port="8194"
+        - body="dify-sandbox" port:8194
         - icon_hash="97378986"
         - title="dify"
         - title="dify" || body="dify"
     - platform: shodan
       queries:
         - http.favicon.hash:"97378986"
+        - http.html:"dify-sandbox" port:8194
         - http.title:"dify"
     - platform: google
       queries:
@@ -46098,10 +46101,14 @@
   engines:
     - platform: fofa
       queries:
+        - title="thingsboard"
         - title="thingsboard" || body="thingsboard"
     - platform: shodan
       queries:
         - http.title:"thingsboard"
+    - platform: google
+      queries:
+        - intitle:"thingsboard"
 
 - name: gerapy
   vendor: gerapy
@@ -46113,6 +46120,9 @@
     - platform: shodan
       queries:
         - http.title:"gerapy"
+    - platform: google
+      queries:
+        - intitle:"gerapy"
 
 - name: opencloud
   vendor: opencloud-eu
@@ -46124,6 +46134,9 @@
     - platform: shodan
       queries:
         - http.title:"opencloud"
+    - platform: google
+      queries:
+        - intitle:"opencloud"
 
 - name: django-silk
   vendor: jazzband
@@ -46135,14 +46148,9 @@
     - platform: shodan
       queries:
         - http.title:"silky - summary"
-
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
+    - platform: google
       queries:
-        - http.html:"manifest.json"
+        - intitle:"silky - summary"
 
 - name: kedro-viz
   vendor: kedro-org
@@ -46154,6 +46162,9 @@
     - platform: shodan
       queries:
         - http.title:"kedro-viz"
+    - platform: google
+      queries:
+        - intitle:"kedro-viz"
 
 - name: ssh
   vendor: ssh
@@ -46162,3 +46173,30 @@
     - platform: shodan
       queries:
         - product:"openssh"
+
+- name: smarty
+  vendor: smarty
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.component:"cms made simple"
+
+- name: ak-sm_800a
+  vendor: danfoss
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="ak-sm 800a" || server="danfoss sm800a"
+    - platform: shodan
+      queries:
+        - danfoss
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
