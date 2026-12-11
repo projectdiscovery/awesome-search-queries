@@ -6650,6 +6650,7 @@
       queries:
         - app="apache_ofbiz"
         - body="apache ofbiz"
+        - header="ofbiz.visitor"
         - title="ofbiz"
     - platform: shodan
       queries:
@@ -46194,6 +46195,28 @@
     - platform: shodan
       queries:
         - danfoss
+
+- name: jreport
+  vendor: insightsoftware
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="jreport"
+    - platform: shodan
+      queries:
+        - http.html:"jreport"
+
+- name: nginxwebui
+  vendor: cym1102
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - app="nginxwebui"
+    - platform: shodan
+      queries:
+        - http.html:"nginxwebui"
 
 - name: element
   vendor: matrix
