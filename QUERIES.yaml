@@ -46214,6 +46214,7 @@
     - platform: fofa
       queries:
         - app="nginxwebui"
+        - body="nginxwebui"
     - platform: shodan
       queries:
         - http.html:"nginxwebui"
