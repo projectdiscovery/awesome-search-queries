@@ -35079,6 +35079,20 @@
       queries:
         - intitle:"fortisandbox"
 
+- name: fortisandbox
+  vendor: fortinet
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - title:"FortiSandbox"
+    - platform: fofa
+      queries:
+        - title="FortiSandbox"
+    - platform: censys
+      queries:
+        - services.http.response.html_title: "FortiSandbox"
+
 - name: skywalking
   vendor: apache
   type: product
