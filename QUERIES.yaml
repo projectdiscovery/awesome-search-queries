@@ -4385,6 +4385,7 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:minio:minio"
+        - http.favicon.hash:-1899748304
         - http.html:"symfony profiler"
         - http.title:"minio aistor"
         - http.title:"minio browser"
@@ -4393,6 +4394,7 @@
       queries:
         - app="minio"
         - body="symfony profiler"
+        - icon_hash=-1899748304
         - title="minio aistor"
         - title="minio browser"
         - title="minio console"
@@ -22080,7 +22082,11 @@
   engines:
     - platform: fofa
       queries:
+        - body="crmeb"
         - title="crmeb"
+    - platform: shodan
+      queries:
+        - http.html:"crmeb"
 
 - name: aim
   vendor: aimstack
@@ -33538,9 +33544,15 @@
     - platform: fofa
       queries:
         - icon_hash="-831756631"
+        - title="n8n"
+        - title="n8n.io - workflow automation"
     - platform: shodan
       queries:
         - http.favicon.hash:"-831756631"
+        - http.title:"n8n.io - workflow automation"
+    - platform: google
+      queries:
+        - intitle:"n8n.io - workflow automation"
 
 - name: download_monitor
   vendor: download_monitor_project
@@ -46218,6 +46230,25 @@
     - platform: shodan
       queries:
         - http.html:"nginxwebui"
+
+- name: my-calendar
+  vendor: my-calendar
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/my-calendar"
+
+- name: novi_survey
+  vendor: novisurvey
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="novisurvey"
+    - platform: shodan
+      queries:
+        - http.html:"novisurvey"
 
 - name: element
   vendor: matrix
