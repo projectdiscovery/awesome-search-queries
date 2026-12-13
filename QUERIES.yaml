@@ -46238,6 +46238,9 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/my-calendar"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/my-calendar"
 
 - name: novi_survey
   vendor: novisurvey
