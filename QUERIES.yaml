@@ -46253,6 +46253,17 @@
       queries:
         - http.html:"novisurvey"
 
+- name: wavelog
+  vendor: wavelog
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wavelog"
+    - platform: shodan
+      queries:
+        - http.html:"wavelog"
+
 - name: element
   vendor: matrix
   type: product
