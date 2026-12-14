@@ -1948,8 +1948,11 @@
     - platform: fofa
       queries:
         - app="onlyoffice" && (icon_hash="1928933157" || icon_hash="826083956" || icon_hash="-1380930248" || icon_hash="-285544629" || icon_hash="812741391")
+        - body="onlyoffice"
+        - body="onlyoffice" && body="__viewstate"
     - platform: shodan
       queries:
+        - http.html:"onlyoffice"
         - http.html:"portal setup"
 
 - name: pyload
@@ -14074,7 +14077,11 @@
   engines:
     - platform: shodan
       queries:
+        - '"x-powered-by: asp.net"'
         - cpe:"cpe:2.3:a:microsoft:internet_information_services"
+    - platform: fofa
+      queries:
+        - 'header="x-powered-by: asp.net"'
 
 - name: outlook
   vendor: microsoft
@@ -14490,6 +14497,7 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:postgresql:postgresql"
+        - port:5432
         - product:"postgresql"
 
 - name: sitefinity
@@ -22018,6 +22026,7 @@
         - ollama
         - ollama is running
         - port:11434 "ollama is running"
+        - product:"ollama"
     - platform: zoomeye
       queries:
         - app:"ollama llm"
@@ -22025,6 +22034,7 @@
     - platform: fofa
       queries:
         - body="ollama is running" && port="11434"
+        - product="ollama"
 
 - name: dir-845l
   vendor: dlink
@@ -36882,10 +36892,12 @@
   engines:
     - platform: shodan
       queries:
+        - '"x-milvus-trace-id"'
         - http.html:"404 page not found" port:"9091"
     - platform: fofa
       queries:
         - body="404 page not found" port:"9091"
+        - header="x-milvus-trace-id" || title="milvus"
 
 - name: changedetection.io
   vendor: dgtlmoon
@@ -44608,9 +44620,11 @@
     - platform: fofa
       queries:
         - body="/plugins/king-addons/"
+        - body="kingaddonsdynamicpostsgrid"
     - platform: shodan
       queries:
         - http.html:"/plugins/king-addons/"
+        - http.html:"kingaddonsdynamicpostsgrid"
 
 - name: salt
   vendor: saltstack
@@ -46263,6 +46277,66 @@
     - platform: shodan
       queries:
         - http.html:"wavelog"
+
+- name: policy-reporter-ui
+  vendor: kyverno
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="policy reporter ui"
+    - platform: shodan
+      queries:
+        - http.title:"policy reporter ui"
+
+- name: tandoor
+  vendor: tandoor
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="tandoor"
+    - platform: shodan
+      queries:
+        - http.html:"tandoor recipe manager"
+
+- name: locateandfilter
+  vendor: locateandfilter
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="locate-anything"
+    - platform: shodan
+      queries:
+        - http.html:"locate-anything"
+
+- name: surerank
+  vendor: brainstormforce
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="surerank-schema"
+    - platform: shodan
+      queries:
+        - http.html:"surerank-schema"
+
+- name: zoom
+  vendor: mattermost
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/video-conferencing-with-zoom-api"
+
+- name: sqlite-web
+  vendor: coleifer
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="sqlite database browser"
 
 - name: element
   vendor: matrix
