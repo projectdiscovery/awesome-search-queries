@@ -46288,6 +46288,9 @@
     - platform: shodan
       queries:
         - http.title:"policy reporter ui"
+    - platform: google
+      queries:
+        - intitle:"policy reporter ui"
 
 - name: tandoor
   vendor: tandoor
@@ -46329,6 +46332,9 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/video-conferencing-with-zoom-api"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/video-conferencing-with-zoom-api"
 
 - name: sqlite-web
   vendor: coleifer
@@ -46337,6 +46343,20 @@
     - platform: fofa
       queries:
         - body="sqlite database browser"
+    - platform: shodan
+      queries:
+        - http.html:"sqlite database browser"
+
+- name: quick-adsense-reloaded
+  vendor: wpquads
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/quick-adsense-reloaded/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/quick-adsense-reloaded/"
 
 - name: element
   vendor: matrix
