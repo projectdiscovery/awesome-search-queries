@@ -651,10 +651,13 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:sixapart:movable_type"
+        - http.html:"movable type"
         - http.title:"welcome to movable type"
         - http.title:"サインイン | movable type pro"
     - platform: fofa
       queries:
+        - body="movable type"
+        - body="movable type" && body="mt-wizard.cgi"
         - title="welcome to movable type"
         - title="サインイン | movable type pro"
     - platform: google
@@ -1209,12 +1212,17 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"apereo cas"
+        - http.title:"central authentication service"
         - http.title:'cas - central authentication service'
     - platform: fofa
       queries:
+        - body="apereo cas"
+        - title="central authentication service"
         - title='cas - central authentication service'
     - platform: google
       queries:
+        - intitle:"central authentication service"
         - intitle:'cas - central authentication service'
 
 - name: peoplesoft_enterprise
@@ -24943,6 +24951,7 @@
     - platform: fofa
       queries:
         - title="ocs inventory"
+        - title="ocs inventory" || body="ocsreports"
     - platform: shodan
       queries:
         - http.title:"ocs inventory"
@@ -35268,13 +35277,17 @@
       queries:
         - http.favicon.hash:1727196746
         - http.title:"langflow"
+        - http.title:"langflow" port:7860
     - platform: fofa
       queries:
         - icon_hash=1727196746
         - title="langflow"
+        - title="langflow" && port="7860"
+        - title="langflow" port:7860
     - platform: google
       queries:
         - intitle:"langflow"
+        - intitle:"langflow" port:7860
 
 - name: blinko
   vendor: blinko-space
@@ -35416,10 +35429,16 @@
   engines:
     - platform: fofa
       queries:
+        - body="/ui/v2/login"
         - title="zitadel"
     - platform: shodan
       queries:
         - '"x-zitadel"'
+        - http.html:"/ui/v2/login"
+        - http.title:"zitadel"
+    - platform: google
+      queries:
+        - intitle:"zitadel"
 
 - name: linkwarden
   vendor: linkwarden
@@ -35632,16 +35651,19 @@
         - icon_hash="539724359"
         - title="litellm api - swagger ui"
         - title="litellm api"
+        - title="litellm"
     - platform: shodan
       queries:
         - http.favicon.hash:"539724359"
         - http.html:"litellm"
         - http.title:"litellm api - swagger ui"
         - http.title:"litellm api"
+        - http.title:"litellm"
     - platform: google
       queries:
         - intitle:"litellm api - swagger ui"
         - intitle:"litellm api"
+        - intitle:"litellm"
 
 - name: drag-and-drop-multiple-file-upload-contact-form-7
   vendor: codedropz
@@ -38629,10 +38651,13 @@
   engines:
     - platform: fofa
       queries:
+        - body="kc-form-login"
+        - body="kc-form-login" && body="kc-page-title"
         - title="sign in to keycloak" || http.title:"log in to keycloak"
         - title="sign in to keycloak" || title="log in to keycloak"
     - platform: shodan
       queries:
+        - http.html:"kc-form-login"
         - http.title:"sign in to keycloak" || http.title:"log in to keycloak"
     - platform: google
       queries:
@@ -40561,9 +40586,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"statping_container"
         - http.title:"statping"
     - platform: fofa
       queries:
+        - body="statping_container"
+        - body="statping_container" || title="statping"
         - title="statping"
     - platform: google
       queries:
@@ -46358,6 +46386,126 @@
       queries:
         - http.html:"/wp-content/plugins/quick-adsense-reloaded/"
 
+- name: nginx-ui
+  vendor: nginxui
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="nginx ui"
+    - platform: shodan
+      queries:
+        - http.title:"nginx ui"
+
+- name: flame
+  vendor: pawelmalak
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="flame"
+    - platform: shodan
+      queries:
+        - http.title:"flame"
+
+- name: modula-best-grid-gallery
+  vendor: modula
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="modula-best-grid-gallery"
+
+- name: bookly
+  vendor: ladela
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="bookly-responsive-appointment-booking-tool"
+    - platform: shodan
+      queries:
+        - http.html:"bookly-responsive-appointment-booking-tool"
+
+- name: chartbrew
+  vendor: depomo
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="chartbrew"
+    - platform: shodan
+      queries:
+        - http.html:"chartbrew"
+
+- name: openl_tablets
+  vendor: openl-tablets
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="openl studio"
+    - platform: shodan
+      queries:
+        - http.title:"openl studio"
+
+- name: teedy
+  vendor: sismics
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="teedy"
+    - platform: shodan
+      queries:
+        - http.title:"teedy"
+
+- name: terminusdb
+  vendor: terminusdb
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="@terminusdb"
+    - platform: shodan
+      queries:
+        - http.html:"@terminusdb"
+
+- name: domoticz
+  vendor: domoticz
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="1786752597"
+        - icon_hash="90680708"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:1786752597
+        - http.favicon.hash:90680708
+
+- name: openkm
+  vendor: openkm
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="openkm" || body="openkm"
+    - platform: shodan
+      queries:
+        - http.title:"openkm"
+
+- name: maildev
+  vendor: maildev
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="1400600705" || body="maildevapp"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:1400600705
+
 - name: element
   vendor: matrix
   type: product
@@ -46365,3 +46513,14 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: nats-server
+  vendor: linuxfoundation
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="nats-io/nats-server" || body="nats_admin/monitoring"
+    - platform: shodan
+      queries:
+        - http.html:"nats-io/nats-server"
