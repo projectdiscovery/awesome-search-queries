@@ -46396,6 +46396,9 @@
     - platform: shodan
       queries:
         - http.title:"nginx ui"
+    - platform: google
+      queries:
+        - intitle:"nginx ui"
 
 - name: flame
   vendor: pawelmalak
@@ -46407,6 +46410,9 @@
     - platform: shodan
       queries:
         - http.title:"flame"
+    - platform: google
+      queries:
+        - intitle:"flame"
 
 - name: modula-best-grid-gallery
   vendor: modula
@@ -46415,6 +46421,9 @@
     - platform: fofa
       queries:
         - body="modula-best-grid-gallery"
+    - platform: shodan
+      queries:
+        - http.html:"modula-best-grid-gallery"
 
 - name: bookly
   vendor: ladela
@@ -46448,6 +46457,9 @@
     - platform: shodan
       queries:
         - http.title:"openl studio"
+    - platform: google
+      queries:
+        - intitle:"openl studio"
 
 - name: teedy
   vendor: sismics
@@ -46459,6 +46471,9 @@
     - platform: shodan
       queries:
         - http.title:"teedy"
+    - platform: google
+      queries:
+        - intitle:"teedy"
 
 - name: terminusdb
   vendor: terminusdb
@@ -46481,8 +46496,8 @@
         - icon_hash="90680708"
     - platform: shodan
       queries:
-        - http.favicon.hash:1786752597
-        - http.favicon.hash:90680708
+        - http.favicon.hash:"1786752597"
+        - http.favicon.hash:"90680708"
 
 - name: openkm
   vendor: openkm
@@ -46490,10 +46505,14 @@
   engines:
     - platform: fofa
       queries:
+        - title="openkm"
         - title="openkm" || body="openkm"
     - platform: shodan
       queries:
         - http.title:"openkm"
+    - platform: google
+      queries:
+        - intitle:"openkm"
 
 - name: maildev
   vendor: maildev
@@ -46502,9 +46521,22 @@
     - platform: fofa
       queries:
         - icon_hash="1400600705" || body="maildevapp"
+        - icon_hash=1400600705
     - platform: shodan
       queries:
         - http.favicon.hash:1400600705
+
+- name: nats-server
+  vendor: linuxfoundation
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="nats-io/nats-server"
+        - body="nats-io/nats-server" || body="nats_admin/monitoring"
+    - platform: shodan
+      queries:
+        - http.html:"nats-io/nats-server"
 
 - name: element
   vendor: matrix
@@ -46513,14 +46545,3 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
-
-- name: nats-server
-  vendor: linuxfoundation
-  type: product
-  engines:
-    - platform: fofa
-      queries:
-        - body="nats-io/nats-server" || body="nats_admin/monitoring"
-    - platform: shodan
-      queries:
-        - http.html:"nats-io/nats-server"
