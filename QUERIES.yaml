@@ -1142,6 +1142,7 @@
     - platform: fofa
       queries:
         - app="drupal"
+        - body="drupal" && body="install.php"
 
 - name: piwigo
   vendor: piwigo
@@ -4438,9 +4439,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"buildbot web ui"
         - http.title:"buildbot"
     - platform: fofa
       queries:
+        - body="buildbot web ui"
+        - body="buildbot web ui" || title="buildbot"
         - title="buildbot"
     - platform: google
       queries:
@@ -13185,6 +13189,7 @@
         - 'x-powered-by: chamilo'
     - platform: fofa
       queries:
+        - app="chamilo"
         - title="chamilo"
     - platform: google
       queries:
@@ -36849,6 +36854,7 @@
       queries:
         - app="windmill"
         - body="windmill" http.html:"svelte-global-loader"
+        - title="windmill" || app="windmill"
     - platform: shodan
       queries:
         - http.html:"windmill" http.html:"svelte-global-loader"
@@ -44536,9 +44542,14 @@
     - platform: fofa
       queries:
         - body="/@vite/client"
+        - title="vite app"
     - platform: shodan
       queries:
         - http.html:"/@vite/client"
+        - http.title:"vite app"
+    - platform: google
+      queries:
+        - intitle:"vite app"
 
 - name: t_plus
   vendor: chanjet
@@ -46093,6 +46104,7 @@
   engines:
     - platform: shodan
       queries:
+        - product:"libssh"
         - ssh product:"libssh"
 
 - name: mikrotik
@@ -46537,6 +46549,116 @@
     - platform: shodan
       queries:
         - http.html:"nats-io/nats-server"
+
+- name: glance
+  vendor: glanceapp
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="github.com/glanceapp/glance"
+    - platform: shodan
+      queries:
+        - http.html:"github.com/glanceapp/glance"
+
+- name: vvveb
+  vendor: vvveb
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="vvveb"
+    - platform: shodan
+      queries:
+        - http.html:"vvveb"
+
+- name: front_end_users
+  vendor: etoilewebdesign
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/front-end-only-users/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/front-end-only-users/"
+
+- name: simatic_iot2050
+  vendor: siemens
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="node-red"
+    - platform: shodan
+      queries:
+        - http.title:"node-red" port:1880
+
+- name: eventstoredb
+  vendor: kurrent
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="es-tile.png"
+    - platform: shodan
+      queries:
+        - http.html:"es-tile.png"
+
+- name: nightingale
+  vendor: ccfos
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="loading nightingale"
+    - platform: shodan
+      queries:
+        - http.html:"loading nightingale"
+
+- name: nanomq
+  vendor: emqx
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - 'port="8081" && body="background-color: gray; color: white; padding: 7px"'
+    - platform: shodan
+      queries:
+        - 'port:8081 http.html:"background-color: gray; color: white; padding: 7px"'
+
+- name: asynqmon
+  vendor: hibiken
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="asynq - monitoring"
+    - platform: shodan
+      queries:
+        - http.title:"asynq - monitoring"
+
+- name: updog
+  vendor: sc0tfree
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="uploadform" && body="updog"
+    - platform: shodan
+      queries:
+        - http.html:"updog - "
+
+- name: chronograf
+  vendor: influxdata
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="x-chronograf-version"
+    - platform: shodan
+      queries:
+        - x-chronograf-version
 
 - name: element
   vendor: matrix
