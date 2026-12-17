@@ -3638,10 +3638,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"apache pulsar"
         - http.title:"pulsar admin console"
         - http.title:"pulsar admin ui"
     - platform: fofa
       queries:
+        - body="apache pulsar"
         - title="pulsar admin console"
         - title="pulsar admin ui"
     - platform: google
@@ -20077,6 +20079,7 @@
         - ssl:"cn=fortiweb"
     - platform: fofa
       queries:
+        - app="fortinet-fortiweb"
         - title="fortiweb - "
     - platform: google
       queries:
@@ -31526,7 +31529,13 @@
   engines:
     - platform: fofa
       queries:
+        - body="https://hugegraph.github.io"
+        - body="hugegraph.github.io"
         - title="hugegraph"
+    - platform: shodan
+      queries:
+        - http.html:"https://hugegraph.github.io"
+        - http.html:"hugegraph.github.io"
 
 - name: uix_shortcodes
   vendor: uiux
@@ -44599,6 +44608,9 @@
     - platform: shodan
       queries:
         - http.html:"jupyter-mcp-server"
+    - platform: fofa
+      queries:
+        - body="jupyter-mcp-server"
 
 - name: changedetection
   vendor: webtechnologies
@@ -46667,6 +46679,77 @@
     - platform: shodan
       queries:
         - x-chronograf-version
+
+- name: storeengine
+  vendor: storeengine
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/storeengine/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/storeengine/"
+
+- name: zombify
+  vendor: px-lab
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/zombify/"
+
+- name: authentik
+  vendor: goauthentik
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-178113786"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-178113786
+
+- name: baserow
+  vendor: baserow
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="baserow"
+    - platform: shodan
+      queries:
+        - http.title:"baserow"
+
+- name: recipes
+  vendor: tandoor
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="tandoor recipes"
+    - platform: shodan
+      queries:
+        - http.title:"tandoor recipes"
+
+- name: immich
+  vendor: immich-app
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-43504595"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:-43504595
+
+- name: ai_guardrails_and_red_team
+  vendor: f5
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"f5 ai security"
 
 - name: element
   vendor: matrix
