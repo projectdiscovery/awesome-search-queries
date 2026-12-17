@@ -46590,9 +46590,13 @@
     - platform: fofa
       queries:
         - title="node-red"
+        - title="node-red" port:1880
     - platform: shodan
       queries:
         - http.title:"node-red" port:1880
+    - platform: google
+      queries:
+        - intitle:"node-red" port:1880
 
 - name: eventstoredb
   vendor: kurrent
@@ -46637,6 +46641,9 @@
     - platform: shodan
       queries:
         - http.title:"asynq - monitoring"
+    - platform: google
+      queries:
+        - intitle:"asynq - monitoring"
 
 - name: updog
   vendor: sc0tfree
@@ -46644,6 +46651,7 @@
   engines:
     - platform: fofa
       queries:
+        - body="updog - "
         - body="uploadform" && body="updog"
     - platform: shodan
       queries:
