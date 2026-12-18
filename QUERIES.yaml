@@ -14635,8 +14635,10 @@
       queries:
         - cpe:"cpe:2.3:a:roundcube:webmail"
         - http.component:"roundcube"
+        - http.html:"roundcube_sessid"
     - platform: fofa
       queries:
+        - body="roundcube_sessid"
         - roundcube_sessid
 
 - name: ruby193
@@ -34058,6 +34060,7 @@
         - body="/wp-content/plugins/wpdirectorykit/"
     - platform: shodan
       queries:
+        - http.component:"wordpress"
         - http.html:"/wp-content/plugins/wpdirectorykit/"
 
 - name: polaris
@@ -38209,10 +38212,12 @@
   engines:
     - platform: fofa
       queries:
+        - body="parse server"
         - body="parseserverversion" || header="x-parse-application-id"
     - platform: shodan
       queries:
         - '"x-parse-application-id" or http.html:"parseserverversion"'
+        - http.html:"parse server"
 
 - name: easytimeline
   vendor: mediawiki
@@ -38488,13 +38493,16 @@
         - body="crawl4ai"
         - title="crawl4ai playground"
         - title="crawl4ai playground" || body="crawl4ai"
+        - title="crawl4ai"
     - platform: shodan
       queries:
         - http.html:"crawl4ai"
         - http.title:"crawl4ai playground"
+        - http.title:"crawl4ai"
     - platform: google
       queries:
         - intitle:"crawl4ai playground"
+        - intitle:"crawl4ai"
 
 - name: workflow-cps
   vendor: jenkins
@@ -43385,6 +43393,7 @@
         - body="/wp-content/plugins/check-email/"
     - platform: shodan
       queries:
+        - http.component:"wordpress"
         - http.html:"/wp-content/plugins/check-email/"
 
 - name: extplorer
@@ -46766,14 +46775,6 @@
       queries:
         - intitle:"f5 ai security"
 
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
-      queries:
-        - http.html:"manifest.json"
-
 - name: database
   vendor: oracle
   type: product
@@ -46784,3 +46785,157 @@
     - platform: shodan
       queries:
         - product:"oracle tns listener"
+
+- name: script_security
+  vendor: jenkins
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash=81586312
+    - platform: shodan
+      queries:
+        - product:"jenkins"
+
+- name: com_booking
+  vendor: artio
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="com_booking"
+    - platform: shodan
+      queries:
+        - http.html:"com_booking"
+
+- name: custom-registration-form-builder-with-submission-manager
+  vendor: metagauss
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/custom-registration-form-builder-with-submission-manager/"
+    - platform: shodan
+      queries:
+        - http.component:"wordpress"
+
+- name: pgadmin_4
+  vendor: pgadmin
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="pgadmin"
+    - platform: shodan
+      queries:
+        - http.title:"pgadmin"
+
+- name: flask-monitoringdashboard
+  vendor: flask-dashboard
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="ng-app=\"fmdapp\""
+    - platform: shodan
+      queries:
+        - http.html:"fmdapp"
+
+- name: axonhub
+  vendor: looplj
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"axonhub"
+
+- name: gemini-balance
+  vendor: snailyp
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"gemini balance"
+
+- name: one-hub
+  vendor: MartialBE
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"one hub"
+
+- name: cloudcli-ui
+  vendor: siteboon
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"cloudcli"
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
+
+- name: new-api
+  vendor: QuantumNous
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"new api"
+
+- name: cliproxyapi
+  vendor: router-for-me
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"cliproxyapi"
+
+- name: nebula-gate
+  vendor: unknown
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"nebula gate"
+
+- name: sub2api
+  vendor: Wei-Shaw
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"sub2api"
+
+- name: omniroute
+  vendor: cheaper-inference
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"omniroute"
+
+- name: backrest
+  vendor: garethgeorge
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="backrest"
+    - platform: shodan
+      queries:
+        - http.title:"backrest"
+
+- name: minecraft
+  vendor: minecraft
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - product:"minecraft"
