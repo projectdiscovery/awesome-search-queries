@@ -46698,6 +46698,9 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/zombify/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/zombify/"
 
 - name: authentik
   vendor: goauthentik
@@ -46708,7 +46711,7 @@
         - icon_hash="-178113786"
     - platform: shodan
       queries:
-        - http.favicon.hash:-178113786
+        - http.favicon.hash:"-178113786"
 
 - name: baserow
   vendor: baserow
@@ -46720,6 +46723,9 @@
     - platform: shodan
       queries:
         - http.title:"baserow"
+    - platform: google
+      queries:
+        - intitle:"baserow"
 
 - name: recipes
   vendor: tandoor
@@ -46731,6 +46737,9 @@
     - platform: shodan
       queries:
         - http.title:"tandoor recipes"
+    - platform: google
+      queries:
+        - intitle:"tandoor recipes"
 
 - name: immich
   vendor: immich-app
@@ -46741,7 +46750,7 @@
         - icon_hash="-43504595"
     - platform: shodan
       queries:
-        - http.favicon.hash:-43504595
+        - http.favicon.hash:"-43504595"
 
 - name: ai_guardrails_and_red_team
   vendor: f5
@@ -46750,6 +46759,12 @@
     - platform: shodan
       queries:
         - http.title:"f5 ai security"
+    - platform: fofa
+      queries:
+        - title="f5 ai security"
+    - platform: google
+      queries:
+        - intitle:"f5 ai security"
 
 - name: element
   vendor: matrix
@@ -46758,3 +46773,14 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: database
+  vendor: oracle
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="oracle xml db"
+    - platform: shodan
+      queries:
+        - product:"oracle tns listener"
