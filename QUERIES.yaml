@@ -5166,9 +5166,11 @@
     - platform: shodan
       queries:
         - http.title:"mikrotik routeros > administration"
+        - port:8291 product:"mikrotik"
         - product:"mikrotik routeros sshd"
     - platform: fofa
       queries:
+        - port="8291" && app="mikrotik"
         - protocol="ssh" && banner="rosssh"
         - title="mikrotik routeros > administration"
     - platform: google
@@ -46795,6 +46797,7 @@
         - icon_hash=81586312
     - platform: shodan
       queries:
+        - http.favicon.hash:81586312
         - product:"jenkins"
 
 - name: com_booking
@@ -46818,6 +46821,7 @@
     - platform: shodan
       queries:
         - http.component:"wordpress"
+        - http.html:"/wp-content/plugins/custom-registration-form-builder-with-submission-manager/"
 
 - name: pgadmin_4
   vendor: pgadmin
@@ -46829,6 +46833,9 @@
     - platform: shodan
       queries:
         - http.title:"pgadmin"
+    - platform: google
+      queries:
+        - intitle:"pgadmin"
 
 - name: flask-monitoringdashboard
   vendor: flask-dashboard
@@ -46836,10 +46843,12 @@
   engines:
     - platform: fofa
       queries:
+        - body="fmdapp"
         - body="ng-app=\"fmdapp\""
     - platform: shodan
       queries:
         - http.html:"fmdapp"
+        - http.html:"ng-app=\"fmdapp\""
 
 - name: axonhub
   vendor: looplj
@@ -46848,6 +46857,12 @@
     - platform: shodan
       queries:
         - http.title:"axonhub"
+    - platform: fofa
+      queries:
+        - title="axonhub"
+    - platform: google
+      queries:
+        - intitle:"axonhub"
 
 - name: gemini-balance
   vendor: snailyp
@@ -46856,6 +46871,12 @@
     - platform: shodan
       queries:
         - http.title:"gemini balance"
+    - platform: fofa
+      queries:
+        - title="gemini balance"
+    - platform: google
+      queries:
+        - intitle:"gemini balance"
 
 - name: one-hub
   vendor: MartialBE
@@ -46864,6 +46885,12 @@
     - platform: shodan
       queries:
         - http.title:"one hub"
+    - platform: fofa
+      queries:
+        - title="one hub"
+    - platform: google
+      queries:
+        - intitle:"one hub"
 
 - name: cloudcli-ui
   vendor: siteboon
@@ -46872,14 +46899,12 @@
     - platform: shodan
       queries:
         - http.title:"cloudcli"
-
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
+    - platform: fofa
       queries:
-        - http.html:"manifest.json"
+        - title="cloudcli"
+    - platform: google
+      queries:
+        - intitle:"cloudcli"
 
 - name: new-api
   vendor: QuantumNous
@@ -46888,6 +46913,12 @@
     - platform: shodan
       queries:
         - http.title:"new api"
+    - platform: fofa
+      queries:
+        - title="new api"
+    - platform: google
+      queries:
+        - intitle:"new api"
 
 - name: cliproxyapi
   vendor: router-for-me
@@ -46896,6 +46927,12 @@
     - platform: shodan
       queries:
         - http.title:"cliproxyapi"
+    - platform: fofa
+      queries:
+        - title="cliproxyapi"
+    - platform: google
+      queries:
+        - intitle:"cliproxyapi"
 
 - name: nebula-gate
   vendor: unknown
@@ -46904,6 +46941,12 @@
     - platform: shodan
       queries:
         - http.title:"nebula gate"
+    - platform: fofa
+      queries:
+        - title="nebula gate"
+    - platform: google
+      queries:
+        - intitle:"nebula gate"
 
 - name: sub2api
   vendor: Wei-Shaw
@@ -46912,6 +46955,12 @@
     - platform: shodan
       queries:
         - http.title:"sub2api"
+    - platform: fofa
+      queries:
+        - title="sub2api"
+    - platform: google
+      queries:
+        - intitle:"sub2api"
 
 - name: omniroute
   vendor: cheaper-inference
@@ -46920,6 +46969,12 @@
     - platform: shodan
       queries:
         - http.title:"omniroute"
+    - platform: fofa
+      queries:
+        - title="omniroute"
+    - platform: google
+      queries:
+        - intitle:"omniroute"
 
 - name: backrest
   vendor: garethgeorge
@@ -46931,6 +46986,9 @@
     - platform: shodan
       queries:
         - http.title:"backrest"
+    - platform: google
+      queries:
+        - intitle:"backrest"
 
 - name: minecraft
   vendor: minecraft
@@ -46939,3 +46997,11 @@
     - platform: shodan
       queries:
         - product:"minecraft"
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
