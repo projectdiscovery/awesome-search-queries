@@ -46998,6 +46998,17 @@
       queries:
         - product:"minecraft"
 
+- name: wyse_management_suite
+  vendor: dell
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="wyse management suite"
+    - platform: shodan
+      queries:
+        - http.title:"wyse management suite"
+
 - name: element
   vendor: matrix
   type: product
