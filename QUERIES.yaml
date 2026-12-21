@@ -651,10 +651,13 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:sixapart:movable_type"
+        - http.html:"movable type"
         - http.title:"welcome to movable type"
         - http.title:"サインイン | movable type pro"
     - platform: fofa
       queries:
+        - body="movable type"
+        - body="movable type" && body="mt-wizard.cgi"
         - title="welcome to movable type"
         - title="サインイン | movable type pro"
     - platform: google
@@ -1141,6 +1144,7 @@
     - platform: fofa
       queries:
         - app="drupal"
+        - body="drupal" && body="install.php"
 
 - name: piwigo
   vendor: piwigo
@@ -1211,12 +1215,17 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"apereo cas"
+        - http.title:"central authentication service"
         - http.title:'cas - central authentication service'
     - platform: fofa
       queries:
+        - body="apereo cas"
+        - title="central authentication service"
         - title='cas - central authentication service'
     - platform: google
       queries:
+        - intitle:"central authentication service"
         - intitle:'cas - central authentication service'
 
 - name: peoplesoft_enterprise
@@ -1950,8 +1959,11 @@
     - platform: fofa
       queries:
         - app="onlyoffice" && (icon_hash="1928933157" || icon_hash="826083956" || icon_hash="-1380930248" || icon_hash="-285544629" || icon_hash="812741391")
+        - body="onlyoffice"
+        - body="onlyoffice" && body="__viewstate"
     - platform: shodan
       queries:
+        - http.html:"onlyoffice"
         - http.html:"portal setup"
 
 - name: pyload
@@ -3628,10 +3640,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"apache pulsar"
         - http.title:"pulsar admin console"
         - http.title:"pulsar admin ui"
     - platform: fofa
       queries:
+        - body="apache pulsar"
         - title="pulsar admin console"
         - title="pulsar admin ui"
     - platform: google
@@ -4387,6 +4401,7 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:minio:minio"
+        - http.favicon.hash:-1899748304
         - http.html:"symfony profiler"
         - http.title:"minio aistor"
         - http.title:"minio browser"
@@ -4395,6 +4410,7 @@
       queries:
         - app="minio"
         - body="symfony profiler"
+        - icon_hash=-1899748304
         - title="minio aistor"
         - title="minio browser"
         - title="minio console"
@@ -4427,9 +4443,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"buildbot web ui"
         - http.title:"buildbot"
     - platform: fofa
       queries:
+        - body="buildbot web ui"
+        - body="buildbot web ui" || title="buildbot"
         - title="buildbot"
     - platform: google
       queries:
@@ -5149,9 +5168,11 @@
     - platform: shodan
       queries:
         - http.title:"mikrotik routeros > administration"
+        - port:8291 product:"mikrotik"
         - product:"mikrotik routeros sshd"
     - platform: fofa
       queries:
+        - port="8291" && app="mikrotik"
         - protocol="ssh" && banner="rosssh"
         - title="mikrotik routeros > administration"
     - platform: google
@@ -12412,6 +12433,7 @@
       queries:
         - cpe:"cpe:2.3:a:nodejs:node.js"
         - http.component:"express"
+        - 'x-powered-by: express'
     - platform: fofa
       queries:
         - 'header="x-powered-by: express"'
@@ -12532,6 +12554,12 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:microsoft:internet_information_server"
+        - http.html:"_vti_inf.html"
+        - http.html:"shtml.dll/_vti_rpc"
+    - platform: fofa
+      queries:
+        - body="_vti_inf.html"
+        - body="shtml.dll/_vti_rpc"
 
 - name: dotnetnuke
   vendor: dnnsoftware
@@ -13184,6 +13212,7 @@
         - 'x-powered-by: chamilo'
     - platform: fofa
       queries:
+        - app="chamilo"
         - title="chamilo"
     - platform: google
       queries:
@@ -14084,7 +14113,11 @@
   engines:
     - platform: shodan
       queries:
+        - '"x-powered-by: asp.net"'
         - cpe:"cpe:2.3:a:microsoft:internet_information_services"
+    - platform: fofa
+      queries:
+        - 'header="x-powered-by: asp.net"'
 
 - name: outlook
   vendor: microsoft
@@ -14492,6 +14525,10 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:postfix:postfix"
+        - product:"postfix" port:25
+    - platform: fofa
+      queries:
+        - protocol="smtp"
 
 - name: postgresql
   vendor: postgresql
@@ -14500,6 +14537,7 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:postgresql:postgresql"
+        - port:5432
         - product:"postgresql"
 
 - name: sitefinity
@@ -14622,8 +14660,10 @@
       queries:
         - cpe:"cpe:2.3:a:roundcube:webmail"
         - http.component:"roundcube"
+        - http.html:"roundcube_sessid"
     - platform: fofa
       queries:
+        - body="roundcube_sessid"
         - roundcube_sessid
 
 - name: ruby193
@@ -20066,6 +20106,7 @@
         - ssl:"cn=fortiweb"
     - platform: fofa
       queries:
+        - app="fortinet-fortiweb"
         - title="fortiweb - "
     - platform: google
       queries:
@@ -22028,6 +22069,7 @@
         - ollama
         - ollama is running
         - port:11434 "ollama is running"
+        - product:"ollama"
     - platform: zoomeye
       queries:
         - app:"ollama llm"
@@ -22035,6 +22077,7 @@
     - platform: fofa
       queries:
         - body="ollama is running" && port="11434"
+        - product="ollama"
 
 - name: dir-845l
   vendor: dlink
@@ -22092,7 +22135,11 @@
   engines:
     - platform: fofa
       queries:
+        - body="crmeb"
         - title="crmeb"
+    - platform: shodan
+      queries:
+        - http.html:"crmeb"
 
 - name: aim
   vendor: aimstack
@@ -24939,6 +24986,7 @@
     - platform: fofa
       queries:
         - title="ocs inventory"
+        - title="ocs inventory" || body="ocsreports"
     - platform: shodan
       queries:
         - http.title:"ocs inventory"
@@ -27650,9 +27698,12 @@
     - platform: shodan
       queries:
         - http.html:"apache axis"
+        - http.html:"apache-axis" || http.html:"and now... some services"
     - platform: fofa
       queries:
         - body="apache axis"
+        - body="apache-axis" || body="and now... some services"
+        - body="apache-axis" || http.html:"and now... some services"
 
 - name: xampp
   vendor: apachefriends
@@ -31512,7 +31563,13 @@
   engines:
     - platform: fofa
       queries:
+        - body="https://hugegraph.github.io"
+        - body="hugegraph.github.io"
         - title="hugegraph"
+    - platform: shodan
+      queries:
+        - http.html:"https://hugegraph.github.io"
+        - http.html:"hugegraph.github.io"
 
 - name: uix_shortcodes
   vendor: uiux
@@ -31538,9 +31595,11 @@
     - platform: shodan
       queries:
         - http.html:"/wp-content/plugins/profile-builder/"
+        - http.html:"wp-content/plugins/profile-builder"
     - platform: fofa
       queries:
         - body="/wp-content/plugins/profile-builder/"
+        - body="wp-content/plugins/profile-builder"
 
 - name: supportcandy
   vendor: supportcandy
@@ -33554,9 +33613,15 @@
     - platform: fofa
       queries:
         - icon_hash="-831756631"
+        - title="n8n"
+        - title="n8n.io - workflow automation"
     - platform: shodan
       queries:
         - http.favicon.hash:"-831756631"
+        - http.title:"n8n.io - workflow automation"
+    - platform: google
+      queries:
+        - intitle:"n8n.io - workflow automation"
 
 - name: download_monitor
   vendor: download_monitor_project
@@ -34029,6 +34094,7 @@
         - body="/wp-content/plugins/wpdirectorykit/"
     - platform: shodan
       queries:
+        - http.component:"wordpress"
         - http.html:"/wp-content/plugins/wpdirectorykit/"
 
 - name: polaris
@@ -35264,13 +35330,17 @@
       queries:
         - http.favicon.hash:1727196746
         - http.title:"langflow"
+        - http.title:"langflow" port:7860
     - platform: fofa
       queries:
         - icon_hash=1727196746
         - title="langflow"
+        - title="langflow" && port="7860"
+        - title="langflow" port:7860
     - platform: google
       queries:
         - intitle:"langflow"
+        - intitle:"langflow" port:7860
 
 - name: blinko
   vendor: blinko-space
@@ -35412,10 +35482,16 @@
   engines:
     - platform: fofa
       queries:
+        - body="/ui/v2/login"
         - title="zitadel"
     - platform: shodan
       queries:
         - '"x-zitadel"'
+        - http.html:"/ui/v2/login"
+        - http.title:"zitadel"
+    - platform: google
+      queries:
+        - intitle:"zitadel"
 
 - name: linkwarden
   vendor: linkwarden
@@ -35628,16 +35704,19 @@
         - icon_hash="539724359"
         - title="litellm api - swagger ui"
         - title="litellm api"
+        - title="litellm"
     - platform: shodan
       queries:
         - http.favicon.hash:"539724359"
         - http.html:"litellm"
         - http.title:"litellm api - swagger ui"
         - http.title:"litellm api"
+        - http.title:"litellm"
     - platform: google
       queries:
         - intitle:"litellm api - swagger ui"
         - intitle:"litellm api"
+        - intitle:"litellm"
 
 - name: drag-and-drop-multiple-file-upload-contact-form-7
   vendor: codedropz
@@ -36823,6 +36902,7 @@
       queries:
         - app="windmill"
         - body="windmill" http.html:"svelte-global-loader"
+        - title="windmill" || app="windmill"
     - platform: shodan
       queries:
         - http.html:"windmill" http.html:"svelte-global-loader"
@@ -36888,10 +36968,12 @@
   engines:
     - platform: shodan
       queries:
+        - '"x-milvus-trace-id"'
         - http.html:"404 page not found" port:"9091"
     - platform: fofa
       queries:
         - body="404 page not found" port:"9091"
+        - header="x-milvus-trace-id" || title="milvus"
 
 - name: changedetection.io
   vendor: dgtlmoon
@@ -38004,9 +38086,11 @@
   engines:
     - platform: fofa
       queries:
+        - body="kestra_ui_path"
         - title="kestra"
     - platform: shodan
       queries:
+        - http.html:"kestra_ui_path"
         - http.title:"kestra"
 
 - name: icagenda
@@ -38166,10 +38250,12 @@
   engines:
     - platform: fofa
       queries:
+        - body="parse server"
         - body="parseserverversion" || header="x-parse-application-id"
     - platform: shodan
       queries:
         - '"x-parse-application-id" or http.html:"parseserverversion"'
+        - http.html:"parse server"
 
 - name: easytimeline
   vendor: mediawiki
@@ -38445,13 +38531,16 @@
         - body="crawl4ai"
         - title="crawl4ai playground"
         - title="crawl4ai playground" || body="crawl4ai"
+        - title="crawl4ai"
     - platform: shodan
       queries:
         - http.html:"crawl4ai"
         - http.title:"crawl4ai playground"
+        - http.title:"crawl4ai"
     - platform: google
       queries:
         - intitle:"crawl4ai playground"
+        - intitle:"crawl4ai"
 
 - name: workflow-cps
   vendor: jenkins
@@ -38623,10 +38712,13 @@
   engines:
     - platform: fofa
       queries:
+        - body="kc-form-login"
+        - body="kc-form-login" && body="kc-page-title"
         - title="sign in to keycloak" || http.title:"log in to keycloak"
         - title="sign in to keycloak" || title="log in to keycloak"
     - platform: shodan
       queries:
+        - http.html:"kc-form-login"
         - http.title:"sign in to keycloak" || http.title:"log in to keycloak"
     - platform: google
       queries:
@@ -40555,9 +40647,12 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"statping_container"
         - http.title:"statping"
     - platform: fofa
       queries:
+        - body="statping_container"
+        - body="statping_container" || title="statping"
         - title="statping"
     - platform: google
       queries:
@@ -41394,9 +41489,11 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"/console/assets/@logto-"
         - http.html:"window.logtossr"
     - platform: fofa
       queries:
+        - body="/console/assets/@logto-"
         - body="window.logtossr"
 
 - name: geonetwork
@@ -43336,6 +43433,7 @@
         - body="/wp-content/plugins/check-email/"
     - platform: shodan
       queries:
+        - http.component:"wordpress"
         - http.html:"/wp-content/plugins/check-email/"
 
 - name: extplorer
@@ -44502,9 +44600,14 @@
     - platform: fofa
       queries:
         - body="/@vite/client"
+        - title="vite app"
     - platform: shodan
       queries:
         - http.html:"/@vite/client"
+        - http.title:"vite app"
+    - platform: google
+      queries:
+        - intitle:"vite app"
 
 - name: t_plus
   vendor: chanjet
@@ -44554,6 +44657,9 @@
     - platform: shodan
       queries:
         - http.html:"jupyter-mcp-server"
+    - platform: fofa
+      queries:
+        - body="jupyter-mcp-server"
 
 - name: changedetection
   vendor: webtechnologies
@@ -44614,9 +44720,11 @@
     - platform: fofa
       queries:
         - body="/plugins/king-addons/"
+        - body="kingaddonsdynamicpostsgrid"
     - platform: shodan
       queries:
         - http.html:"/plugins/king-addons/"
+        - http.html:"kingaddonsdynamicpostsgrid"
 
 - name: salt
   vendor: saltstack
@@ -46057,6 +46165,7 @@
   engines:
     - platform: shodan
       queries:
+        - product:"libssh"
         - ssh product:"libssh"
 
 - name: mikrotik
@@ -46236,6 +46345,746 @@
     - platform: shodan
       queries:
         - http.html:"nginxwebui"
+
+- name: my-calendar
+  vendor: my-calendar
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/my-calendar"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/my-calendar"
+
+- name: novi_survey
+  vendor: novisurvey
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="novisurvey"
+    - platform: shodan
+      queries:
+        - http.html:"novisurvey"
+
+- name: wavelog
+  vendor: wavelog
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="wavelog"
+    - platform: shodan
+      queries:
+        - http.html:"wavelog"
+
+- name: policy-reporter-ui
+  vendor: kyverno
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="policy reporter ui"
+    - platform: shodan
+      queries:
+        - http.title:"policy reporter ui"
+    - platform: google
+      queries:
+        - intitle:"policy reporter ui"
+
+- name: tandoor
+  vendor: tandoor
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="tandoor"
+    - platform: shodan
+      queries:
+        - http.html:"tandoor recipe manager"
+
+- name: locateandfilter
+  vendor: locateandfilter
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="locate-anything"
+    - platform: shodan
+      queries:
+        - http.html:"locate-anything"
+
+- name: surerank
+  vendor: brainstormforce
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="surerank-schema"
+    - platform: shodan
+      queries:
+        - http.html:"surerank-schema"
+
+- name: zoom
+  vendor: mattermost
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/video-conferencing-with-zoom-api"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/video-conferencing-with-zoom-api"
+
+- name: sqlite-web
+  vendor: coleifer
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="sqlite database browser"
+    - platform: shodan
+      queries:
+        - http.html:"sqlite database browser"
+
+- name: quick-adsense-reloaded
+  vendor: wpquads
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/quick-adsense-reloaded/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/quick-adsense-reloaded/"
+
+- name: nginx-ui
+  vendor: nginxui
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="nginx ui"
+    - platform: shodan
+      queries:
+        - http.title:"nginx ui"
+    - platform: google
+      queries:
+        - intitle:"nginx ui"
+
+- name: flame
+  vendor: pawelmalak
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="flame"
+    - platform: shodan
+      queries:
+        - http.title:"flame"
+    - platform: google
+      queries:
+        - intitle:"flame"
+
+- name: modula-best-grid-gallery
+  vendor: modula
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="modula-best-grid-gallery"
+    - platform: shodan
+      queries:
+        - http.html:"modula-best-grid-gallery"
+
+- name: bookly
+  vendor: ladela
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="bookly-responsive-appointment-booking-tool"
+    - platform: shodan
+      queries:
+        - http.html:"bookly-responsive-appointment-booking-tool"
+
+- name: chartbrew
+  vendor: depomo
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="chartbrew"
+    - platform: shodan
+      queries:
+        - http.html:"chartbrew"
+
+- name: openl_tablets
+  vendor: openl-tablets
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="openl studio"
+    - platform: shodan
+      queries:
+        - http.title:"openl studio"
+    - platform: google
+      queries:
+        - intitle:"openl studio"
+
+- name: teedy
+  vendor: sismics
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="teedy"
+    - platform: shodan
+      queries:
+        - http.title:"teedy"
+    - platform: google
+      queries:
+        - intitle:"teedy"
+
+- name: terminusdb
+  vendor: terminusdb
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="@terminusdb"
+    - platform: shodan
+      queries:
+        - http.html:"@terminusdb"
+
+- name: domoticz
+  vendor: domoticz
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="1786752597"
+        - icon_hash="90680708"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:"1786752597"
+        - http.favicon.hash:"90680708"
+
+- name: openkm
+  vendor: openkm
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="openkm"
+        - title="openkm" || body="openkm"
+    - platform: shodan
+      queries:
+        - http.title:"openkm"
+    - platform: google
+      queries:
+        - intitle:"openkm"
+
+- name: maildev
+  vendor: maildev
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="1400600705" || body="maildevapp"
+        - icon_hash=1400600705
+    - platform: shodan
+      queries:
+        - http.favicon.hash:1400600705
+
+- name: nats-server
+  vendor: linuxfoundation
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="nats-io/nats-server"
+        - body="nats-io/nats-server" || body="nats_admin/monitoring"
+    - platform: shodan
+      queries:
+        - http.html:"nats-io/nats-server"
+
+- name: glance
+  vendor: glanceapp
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="github.com/glanceapp/glance"
+    - platform: shodan
+      queries:
+        - http.html:"github.com/glanceapp/glance"
+
+- name: vvveb
+  vendor: vvveb
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="vvveb"
+    - platform: shodan
+      queries:
+        - http.html:"vvveb"
+
+- name: front_end_users
+  vendor: etoilewebdesign
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/front-end-only-users/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/front-end-only-users/"
+
+- name: simatic_iot2050
+  vendor: siemens
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="node-red"
+        - title="node-red" port:1880
+    - platform: shodan
+      queries:
+        - http.title:"node-red" port:1880
+    - platform: google
+      queries:
+        - intitle:"node-red" port:1880
+
+- name: eventstoredb
+  vendor: kurrent
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="es-tile.png"
+    - platform: shodan
+      queries:
+        - http.html:"es-tile.png"
+
+- name: nightingale
+  vendor: ccfos
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="loading nightingale"
+    - platform: shodan
+      queries:
+        - http.html:"loading nightingale"
+
+- name: nanomq
+  vendor: emqx
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - 'port="8081" && body="background-color: gray; color: white; padding: 7px"'
+    - platform: shodan
+      queries:
+        - 'port:8081 http.html:"background-color: gray; color: white; padding: 7px"'
+
+- name: asynqmon
+  vendor: hibiken
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="asynq - monitoring"
+    - platform: shodan
+      queries:
+        - http.title:"asynq - monitoring"
+    - platform: google
+      queries:
+        - intitle:"asynq - monitoring"
+
+- name: updog
+  vendor: sc0tfree
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="updog - "
+        - body="uploadform" && body="updog"
+    - platform: shodan
+      queries:
+        - http.html:"updog - "
+
+- name: chronograf
+  vendor: influxdata
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="x-chronograf-version"
+    - platform: shodan
+      queries:
+        - x-chronograf-version
+
+- name: storeengine
+  vendor: storeengine
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/storeengine/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/storeengine/"
+
+- name: zombify
+  vendor: px-lab
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/zombify/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/zombify/"
+
+- name: authentik
+  vendor: goauthentik
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-178113786"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:"-178113786"
+
+- name: baserow
+  vendor: baserow
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="baserow"
+    - platform: shodan
+      queries:
+        - http.title:"baserow"
+    - platform: google
+      queries:
+        - intitle:"baserow"
+
+- name: recipes
+  vendor: tandoor
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="tandoor recipes"
+    - platform: shodan
+      queries:
+        - http.title:"tandoor recipes"
+    - platform: google
+      queries:
+        - intitle:"tandoor recipes"
+
+- name: immich
+  vendor: immich-app
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash="-43504595"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:"-43504595"
+
+- name: ai_guardrails_and_red_team
+  vendor: f5
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"f5 ai security"
+    - platform: fofa
+      queries:
+        - title="f5 ai security"
+    - platform: google
+      queries:
+        - intitle:"f5 ai security"
+
+- name: database
+  vendor: oracle
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="oracle xml db"
+    - platform: shodan
+      queries:
+        - product:"oracle tns listener"
+
+- name: script_security
+  vendor: jenkins
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - icon_hash=81586312
+    - platform: shodan
+      queries:
+        - http.favicon.hash:81586312
+        - product:"jenkins"
+
+- name: com_booking
+  vendor: artio
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="com_booking"
+    - platform: shodan
+      queries:
+        - http.html:"com_booking"
+
+- name: custom-registration-form-builder-with-submission-manager
+  vendor: metagauss
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/custom-registration-form-builder-with-submission-manager/"
+    - platform: shodan
+      queries:
+        - http.component:"wordpress"
+        - http.html:"/wp-content/plugins/custom-registration-form-builder-with-submission-manager/"
+
+- name: pgadmin_4
+  vendor: pgadmin
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="pgadmin"
+    - platform: shodan
+      queries:
+        - http.title:"pgadmin"
+    - platform: google
+      queries:
+        - intitle:"pgadmin"
+
+- name: flask-monitoringdashboard
+  vendor: flask-dashboard
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="fmdapp"
+        - body="ng-app=\"fmdapp\""
+    - platform: shodan
+      queries:
+        - http.html:"fmdapp"
+        - http.html:"ng-app=\"fmdapp\""
+
+- name: axonhub
+  vendor: looplj
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"axonhub"
+    - platform: fofa
+      queries:
+        - title="axonhub"
+    - platform: google
+      queries:
+        - intitle:"axonhub"
+
+- name: gemini-balance
+  vendor: snailyp
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"gemini balance"
+    - platform: fofa
+      queries:
+        - title="gemini balance"
+    - platform: google
+      queries:
+        - intitle:"gemini balance"
+
+- name: one-hub
+  vendor: MartialBE
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"one hub"
+    - platform: fofa
+      queries:
+        - title="one hub"
+    - platform: google
+      queries:
+        - intitle:"one hub"
+
+- name: cloudcli-ui
+  vendor: siteboon
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"cloudcli"
+    - platform: fofa
+      queries:
+        - title="cloudcli"
+    - platform: google
+      queries:
+        - intitle:"cloudcli"
+
+- name: new-api
+  vendor: QuantumNous
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"new api"
+    - platform: fofa
+      queries:
+        - title="new api"
+    - platform: google
+      queries:
+        - intitle:"new api"
+
+- name: cliproxyapi
+  vendor: router-for-me
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"cliproxyapi"
+    - platform: fofa
+      queries:
+        - title="cliproxyapi"
+    - platform: google
+      queries:
+        - intitle:"cliproxyapi"
+
+- name: nebula-gate
+  vendor: unknown
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"nebula gate"
+    - platform: fofa
+      queries:
+        - title="nebula gate"
+    - platform: google
+      queries:
+        - intitle:"nebula gate"
+
+- name: sub2api
+  vendor: Wei-Shaw
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"sub2api"
+    - platform: fofa
+      queries:
+        - title="sub2api"
+    - platform: google
+      queries:
+        - intitle:"sub2api"
+
+- name: omniroute
+  vendor: cheaper-inference
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"omniroute"
+    - platform: fofa
+      queries:
+        - title="omniroute"
+    - platform: google
+      queries:
+        - intitle:"omniroute"
+
+- name: backrest
+  vendor: garethgeorge
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="backrest"
+    - platform: shodan
+      queries:
+        - http.title:"backrest"
+    - platform: google
+      queries:
+        - intitle:"backrest"
+
+- name: minecraft
+  vendor: minecraft
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - product:"minecraft"
+
+- name: wyse_management_suite
+  vendor: dell
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="wyse management suite"
+    - platform: shodan
+      queries:
+        - http.title:"wyse management suite"
+    - platform: google
+      queries:
+        - intitle:"wyse management suite"
+
+- name: oneview
+  vendor: hpe
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"hpe" html:"oneview"
+
+- name: forgejo
+  vendor: forgejo
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="powered by forgejo"
+    - platform: google
+      queries:
+        - '"powered by forgejo" "sign in"'
+    - platform: shodan
+      queries:
+        - http.html:"powered by forgejo"
+
+- name: alist
+  vendor: alist
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="alist v3"
+    - platform: google
+      queries:
+        - '"alist v3" "window.alist"'
+    - platform: shodan
+      queries:
+        - http.html:"alist v3"
 
 - name: element
   vendor: matrix
@@ -46422,3 +47271,36 @@
     - platform: google
       queries:
         - intitle:"BIG-IP®- Redirect"
+
+- name: corteza
+  vendor: cortezaproject
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="corteza doesn't work properly without javascript enabled"
+    - platform: shodan
+      queries:
+        - http.html:"corteza doesn't work properly without javascript enabled"
+
+- name: nfs-utils
+  vendor: linux-nfs
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - protocol="nfs" || port="111"
+    - platform: shodan
+      queries:
+        - port:111 "mountd" "nfs"
+
+- name: rsync
+  vendor: samba
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - protocol="rsync"
+    - platform: shodan
+      queries:
+        - port:873
