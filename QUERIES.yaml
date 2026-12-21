@@ -12421,6 +12421,7 @@
       queries:
         - cpe:"cpe:2.3:a:nodejs:node.js"
         - http.component:"express"
+        - 'x-powered-by: express'
     - platform: fofa
       queries:
         - 'header="x-powered-by: express"'
@@ -12541,6 +12542,12 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:microsoft:internet_information_server"
+        - http.html:"_vti_inf.html"
+        - http.html:"shtml.dll/_vti_rpc"
+    - platform: fofa
+      queries:
+        - body="_vti_inf.html"
+        - body="shtml.dll/_vti_rpc"
 
 - name: dotnetnuke
   vendor: dnnsoftware
@@ -14506,6 +14513,10 @@
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:postfix:postfix"
+        - product:"postfix" port:25
+    - platform: fofa
+      queries:
+        - protocol="smtp"
 
 - name: postgresql
   vendor: postgresql
@@ -27671,9 +27682,12 @@
     - platform: shodan
       queries:
         - http.html:"apache axis"
+        - http.html:"apache-axis" || http.html:"and now... some services"
     - platform: fofa
       queries:
         - body="apache axis"
+        - body="apache-axis" || body="and now... some services"
+        - body="apache-axis" || http.html:"and now... some services"
 
 - name: xampp
   vendor: apachefriends
@@ -31565,9 +31579,11 @@
     - platform: shodan
       queries:
         - http.html:"/wp-content/plugins/profile-builder/"
+        - http.html:"wp-content/plugins/profile-builder"
     - platform: fofa
       queries:
         - body="/wp-content/plugins/profile-builder/"
+        - body="wp-content/plugins/profile-builder"
 
 - name: supportcandy
   vendor: supportcandy
@@ -38052,9 +38068,11 @@
   engines:
     - platform: fofa
       queries:
+        - body="kestra_ui_path"
         - title="kestra"
     - platform: shodan
       queries:
+        - http.html:"kestra_ui_path"
         - http.title:"kestra"
 
 - name: icagenda
@@ -41453,9 +41471,11 @@
   engines:
     - platform: shodan
       queries:
+        - http.html:"/console/assets/@logto-"
         - http.html:"window.logtossr"
     - platform: fofa
       queries:
+        - body="/console/assets/@logto-"
         - body="window.logtossr"
 
 - name: geonetwork
@@ -47008,6 +47028,45 @@
     - platform: shodan
       queries:
         - http.title:"wyse management suite"
+    - platform: google
+      queries:
+        - intitle:"wyse management suite"
+
+- name: oneview
+  vendor: hpe
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"hpe" html:"oneview"
+
+- name: forgejo
+  vendor: forgejo
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="powered by forgejo"
+    - platform: google
+      queries:
+        - '"powered by forgejo" "sign in"'
+    - platform: shodan
+      queries:
+        - http.html:"powered by forgejo"
+
+- name: alist
+  vendor: alist
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="alist v3"
+    - platform: google
+      queries:
+        - '"alist v3" "window.alist"'
+    - platform: shodan
+      queries:
+        - http.html:"alist v3"
 
 - name: element
   vendor: matrix
@@ -47016,3 +47075,36 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: corteza
+  vendor: cortezaproject
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="corteza doesn't work properly without javascript enabled"
+    - platform: shodan
+      queries:
+        - http.html:"corteza doesn't work properly without javascript enabled"
+
+- name: nfs-utils
+  vendor: linux-nfs
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - protocol="nfs" || port="111"
+    - platform: shodan
+      queries:
+        - port:111 "mountd" "nfs"
+
+- name: rsync
+  vendor: samba
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - protocol="rsync"
+    - platform: shodan
+      queries:
+        - port:873
