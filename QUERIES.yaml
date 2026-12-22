@@ -47068,14 +47068,6 @@
       queries:
         - http.html:"alist v3"
 
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
-      queries:
-        - http.html:"manifest.json"
-
 - name: corteza
   vendor: cortezaproject
   type: product
@@ -47108,3 +47100,11 @@
     - platform: shodan
       queries:
         - port:873
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
