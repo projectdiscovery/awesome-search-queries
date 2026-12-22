@@ -4347,6 +4347,7 @@
         - http.title:"webmin"
     - platform: fofa
       queries:
+        - app="webmin"
         - title="webmin"
     - platform: google
       queries:
@@ -47086,14 +47087,6 @@
       queries:
         - http.html:"alist v3"
 
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
-      queries:
-        - http.html:"manifest.json"
-
 - name: globalprotect
   vendor: paloaltonetworks
   type: product
@@ -47304,3 +47297,110 @@
     - platform: shodan
       queries:
         - port:873
+
+- name: cxf
+  vendor: apache
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"apache cxf"
+
+- name: faveo-helpdesk
+  vendor: faveosuite
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="lb-faveo"
+    - platform: shodan
+      queries:
+        - http.html:"faveo"
+
+- name: mediawiki-externaldata
+  vendor: wikimediafoundation
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="powered by mediawiki"
+    - platform: shodan
+      queries:
+        - http.html:"powered by mediawiki"
+
+- name: ebs
+  vendor: oracle
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="oa_html" && body="e-business"
+    - platform: shodan
+      queries:
+        - http.html:"oa_html" http.html:"e-business"
+
+- name: lastudio-element-kit
+  vendor: la-studio
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/lastudio-element-kit/"
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/lastudio-element-kit/
+
+- name: ombi
+  vendor: ombi
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="app-ombi"
+    - platform: google
+      queries:
+        - intitle:"ombi"
+    - platform: shodan
+      queries:
+        - http.title:"ombi"
+
+- name: cronicle
+  vendor: jhuckaby
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="a simple distributed task scheduler and runner."
+
+- name: netbox
+  vendor: netbox
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="netbox"
+    - platform: shodan
+      queries:
+        - http.title:"netbox"
+
+- name: whoogle-search
+  vendor: benbusby
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="whoogle search"
+    - platform: google
+      queries:
+        - intitle:"whoogle search"
+    - platform: shodan
+      queries:
+        - http.title:"whoogle search"
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
