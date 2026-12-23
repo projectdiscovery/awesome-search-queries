@@ -47116,10 +47116,12 @@
   engines:
     - platform: fofa
       queries:
+        - body="faveo"
         - body="lb-faveo"
     - platform: shodan
       queries:
         - http.html:"faveo"
+        - http.html:"lb-faveo"
 
 - name: mediawiki-externaldata
   vendor: wikimediafoundation
@@ -47139,6 +47141,7 @@
     - platform: fofa
       queries:
         - body="oa_html" && body="e-business"
+        - body="oa_html" http.html:"e-business"
     - platform: shodan
       queries:
         - http.html:"oa_html" http.html:"e-business"
@@ -47153,6 +47156,9 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/lastudio-element-kit/
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/lastudio-element-kit/"
 
 - name: ombi
   vendor: ombi
@@ -47161,11 +47167,13 @@
     - platform: fofa
       queries:
         - body="app-ombi"
+        - title="ombi"
     - platform: google
       queries:
         - intitle:"ombi"
     - platform: shodan
       queries:
+        - http.html:"app-ombi"
         - http.title:"ombi"
 
 - name: cronicle
@@ -47175,6 +47183,9 @@
     - platform: fofa
       queries:
         - body="a simple distributed task scheduler and runner."
+    - platform: shodan
+      queries:
+        - http.html:"a simple distributed task scheduler and runner."
 
 - name: netbox
   vendor: netbox
@@ -47186,6 +47197,9 @@
     - platform: shodan
       queries:
         - http.title:"netbox"
+    - platform: google
+      queries:
+        - intitle:"netbox"
 
 - name: whoogle-search
   vendor: benbusby
