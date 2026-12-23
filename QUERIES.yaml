@@ -45786,6 +45786,7 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/acf-frontend-form-element"
+        - body="acf-frontend-form-element"
         - body=/wp-content/plugins/acf-frontend-form-element/
     - platform: publicwww
       queries:
@@ -45793,6 +45794,7 @@
     - platform: shodan
       queries:
         - http.html:"/wp-content/plugins/acf-frontend-form-element"
+        - http.html:"acf-frontend-form-element"
         - http.html:/wp-content/plugins/acf-frontend-form-element/
 
 - name: drag_and_drop_multiple_file_upload_-_contact_form_7
@@ -47214,6 +47216,83 @@
     - platform: shodan
       queries:
         - http.title:"whoogle search"
+
+- name: paid-member-subscriptions
+  vendor: cozmoslabs
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/paid-member-subscriptions/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/paid-member-subscriptions/"
+
+- name: rojo
+  vendor: rojo-rbx
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - port="34872" && title="rojo live server"
+    - platform: shodan
+      queries:
+        - port:34872 http.title:"rojo live server"
+
+- name: atomic-server
+  vendor: ontola
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="atomicdata.dev"
+    - platform: shodan
+      queries:
+        - http.html:"atomicdata.dev"
+
+- name: lucee_server
+  vendor: lucee
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="lucee"
+    - platform: shodan
+      queries:
+        - http.title:"lucee"
+
+- name: ultimate-member
+  vendor: ultimatemember
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/ultimate-member/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/ultimate-member/"
+
+- name: royal-mcp
+  vendor: royalplugins
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/royal-mcp/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/royal-mcp/"
+
+- name: woocommerce-sendinblue-newsletter-subscription
+  vendor: brevo
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="woocommerce-sendinblue"
+    - platform: shodan
+      queries:
+        - http.html:"woocommerce-sendinblue"
 
 - name: element
   vendor: matrix
