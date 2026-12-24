@@ -47297,6 +47297,14 @@
       queries:
         - http.html:"woocommerce-sendinblue"
 
+- name: virtual_traffic_manager
+  vendor: ivanti
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - port:9090 "traffic manager" ivanti
+
 - name: element
   vendor: matrix
   type: product
