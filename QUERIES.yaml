@@ -47260,6 +47260,9 @@
     - platform: shodan
       queries:
         - http.title:"lucee"
+    - platform: google
+      queries:
+        - intitle:"lucee"
 
 - name: ultimate-member
   vendor: ultimatemember
