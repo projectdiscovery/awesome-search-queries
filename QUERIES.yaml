@@ -20784,10 +20784,13 @@
     - platform: fofa
       queries:
         - body="/_next/static"
+        - body="__next_data__" && body="locales" && body="defaultlocale"
+        - body="__next_data__" http.html:"locales"
     - platform: shodan
       queries:
         - cpe:"cpe:2.3:a:zeit:next.js"
         - http.html:"/_next/static"
+        - http.html:"__next_data__" http.html:"locales"
     - platform: zoomeye
       queries:
         - app="next.js"
@@ -20940,10 +20943,10 @@
         - /wp-content/plugins/wpforo/
     - platform: shodan
       queries:
-        - http.html:/wp-content/plugins/wpforo/
+        - http.html:"/wp-content/plugins/wpforo/"
     - platform: fofa
       queries:
-        - body=/wp-content/plugins/wpforo/
+        - body="/wp-content/plugins/wpforo/"
 
 - name: email_subscribers_\&_newsletters
   vendor: icegram
@@ -47313,6 +47316,59 @@
     - platform: fofa
       queries:
         - body="/wp-content/plugins/backwpup/"
+    - platform: shodan
+      queries:
+        - http.html:"/wp-content/plugins/backwpup/"
+
+- name: versitygw
+  vendor: versity
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - server="versitygw"
+    - platform: shodan
+      queries:
+        - http.headers.server:"versitygw"
+
+- name: nukeviet
+  vendor: nukeviet
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="nukeviet"
+    - platform: shodan
+      queries:
+        - http.html:"nukeviet"
+
+- name: nezha
+  vendor: nezhahq
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/dashboard/logo.svg"
+    - platform: google
+      queries:
+        - intitle:"nezha monitoring" "/dashboard/logo.svg"
+    - platform: shodan
+      queries:
+        - http.html:"/dashboard/logo.svg"
+
+- name: mastra
+  vendor: mastra
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.title:"mastra server"
+    - platform: fofa
+      queries:
+        - title="mastra server"
+    - platform: google
+      queries:
+        - intitle:"mastra server"
 
 - name: element
   vendor: matrix
