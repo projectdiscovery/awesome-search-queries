@@ -28122,6 +28122,7 @@
     - platform: fofa
       queries:
         - app="yonyou-ufida-nc"
+        - app="用友-nc-cloud"
         - app="用友-ufida-nc
         - app="用友-移动系统管理"
         - icon_hash="1085941792"
@@ -47304,6 +47305,14 @@
     - platform: shodan
       queries:
         - port:9090 "traffic manager" ivanti
+
+- name: backwpup
+  vendor: inpsyde
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="/wp-content/plugins/backwpup/"
 
 - name: element
   vendor: matrix
