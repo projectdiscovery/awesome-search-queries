@@ -47349,12 +47349,14 @@
     - platform: fofa
       queries:
         - body="/dashboard/logo.svg"
+        - title="nezha monitoring" "/dashboard/logo.svg"
     - platform: google
       queries:
         - intitle:"nezha monitoring" "/dashboard/logo.svg"
     - platform: shodan
       queries:
         - http.html:"/dashboard/logo.svg"
+        - http.title:"nezha monitoring" "/dashboard/logo.svg"
 
 - name: mastra
   vendor: mastra
@@ -47377,3 +47379,11 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: imap
+  vendor: cyrus
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - imap
