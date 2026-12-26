@@ -47372,14 +47372,6 @@
       queries:
         - intitle:"mastra server"
 
-- name: element
-  vendor: matrix
-  type: product
-  engines:
-    - platform: shodan
-      queries:
-        - http.html:"manifest.json"
-
 - name: imap
   vendor: cyrus
   type: product
@@ -47387,3 +47379,11 @@
     - platform: shodan
       queries:
         - imap
+
+- name: element
+  vendor: matrix
+  type: product
+  engines:
+    - platform: shodan
+      queries:
+        - http.html:"manifest.json"
