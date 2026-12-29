@@ -8949,9 +8949,11 @@
       queries:
         - http.favicon.hash:989289239
         - http.html:"human.aspx"
+        - http.html:"moveit"
         - http.title:"web transfer client"
     - platform: fofa
       queries:
+        - body="moveit"
         - icon_hash=989289239
         - title="web transfer client"
     - platform: google
@@ -47379,6 +47381,80 @@
     - platform: shodan
       queries:
         - imap
+
+- name: npmplus
+  vendor: zoeyvid
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="npmplus"
+    - platform: shodan
+      queries:
+        - http.title:"npmplus"
+
+- name: user-registration
+  vendor: wpeverest
+  type: product
+  engines:
+    - platform: publicwww
+      queries:
+        - /wp-content/plugins/user-registration/
+
+- name: snipe-it
+  vendor: grokability
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - header="snipeit_session"
+    - platform: shodan
+      queries:
+        - http.favicon.hash:431627549
+
+- name: phpnuxbill
+  vendor: hotspotbilling
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="phpnuxbill"
+    - platform: shodan
+      queries:
+        - http.title:"phpnuxbill"
+
+- name: lubelogger
+  vendor: hargata
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - body="lubelogger_logo.png" && body="inputuserpassword"
+    - platform: shodan
+      queries:
+        - http.html:"lubelogger_logo.png" http.html:"inputuserpassword"
+
+- name: quickwit
+  vendor: quickwit-oss
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="quickwit ui"
+    - platform: shodan
+      queries:
+        - http.title:"quickwit ui"
+
+- name: warpgate
+  vendor: warp-tech
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="warpgate"
+    - platform: shodan
+      queries:
+        - http.title:"warpgate"
 
 - name: element
   vendor: matrix
