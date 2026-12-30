@@ -47392,6 +47392,9 @@
     - platform: shodan
       queries:
         - http.title:"npmplus"
+    - platform: google
+      queries:
+        - intitle:"npmplus"
 
 - name: user-registration
   vendor: wpeverest
@@ -47400,6 +47403,12 @@
     - platform: publicwww
       queries:
         - /wp-content/plugins/user-registration/
+    - platform: shodan
+      queries:
+        - http.html:/wp-content/plugins/user-registration/
+    - platform: fofa
+      queries:
+        - body=/wp-content/plugins/user-registration/
 
 - name: snipe-it
   vendor: grokability
@@ -47408,6 +47417,7 @@
     - platform: fofa
       queries:
         - header="snipeit_session"
+        - icon_hash=431627549
     - platform: shodan
       queries:
         - http.favicon.hash:431627549
@@ -47422,6 +47432,9 @@
     - platform: shodan
       queries:
         - http.title:"phpnuxbill"
+    - platform: google
+      queries:
+        - intitle:"phpnuxbill"
 
 - name: lubelogger
   vendor: hargata
@@ -47430,6 +47443,7 @@
     - platform: fofa
       queries:
         - body="lubelogger_logo.png" && body="inputuserpassword"
+        - body="lubelogger_logo.png" http.html:"inputuserpassword"
     - platform: shodan
       queries:
         - http.html:"lubelogger_logo.png" http.html:"inputuserpassword"
@@ -47444,6 +47458,9 @@
     - platform: shodan
       queries:
         - http.title:"quickwit ui"
+    - platform: google
+      queries:
+        - intitle:"quickwit ui"
 
 - name: warpgate
   vendor: warp-tech
@@ -47455,6 +47472,9 @@
     - platform: shodan
       queries:
         - http.title:"warpgate"
+    - platform: google
+      queries:
+        - intitle:"warpgate"
 
 - name: element
   vendor: matrix
