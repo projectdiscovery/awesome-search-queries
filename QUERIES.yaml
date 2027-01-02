@@ -47483,3 +47483,14 @@
     - platform: shodan
       queries:
         - http.html:"manifest.json"
+
+- name: tinyauth
+  vendor: tinyauth
+  type: product
+  engines:
+    - platform: fofa
+      queries:
+        - title="tinyauth"
+    - platform: shodan
+      queries:
+        - http.title:"tinyauth"
